@@ -1,8 +1,14 @@
 # Changelog
 
+## v4.0.0-beta.7 (20261129)
+
+- no longer bundle nunito fonts in tracker
+- install `fontconfig-config` in docker image
+
 ## v4.0.0-beta.6 (20261128)
 
 - bundle nunito fonts in tracker
+- change nuxt compat version to 5
 
 ## v4.0.0-beta.5 (20261127)
 
