@@ -2,7 +2,7 @@
   "dynmapLink": "https://dynmap.minecartrapidtransit.net/main/standalone/dynmap_new.json",
   "db": {
     "database": "statustracker",
-    "host": "postgres",
+    "host": "localhost",
     "user": "statustracker",
     "password": "password",
     "port": 5432

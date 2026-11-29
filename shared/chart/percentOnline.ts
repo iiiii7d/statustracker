@@ -35,12 +35,9 @@ export function getPercentOnlineChartOption(
         data: Object.values(percentages).map(
           (pc) => Math.round(pc * 10000) / 100,
         ),
-        color: [
-          "#fff",
-          ...Object.keys(percentages).map(
-            (cat) => categories[cat]?.colour ?? "#fff",
-          ),
-        ],
+        color: Object.keys(percentages).map(
+          (cat) => categories[cat]?.colour ?? "#fff",
+        ),
         label: {
           show: true,
           formatter: "{b}: {c}%",
