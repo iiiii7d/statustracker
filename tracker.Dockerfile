@@ -22,5 +22,11 @@ WORKDIR /app
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 ENV NODE_ENV="production"
 
+# renovate: datasource=deb depName=fontconfig-config
+ENV FONTCONFIG_COFNIG_VERSION="2.15.0-2.3"
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    fontconfig-config="${FONTCONFIG_COFNIG_VERSION}" \
+    && rm -r /var/lib/apt/lists/* && apt-get clean
+
 COPY --from=build app/tracker/dist/ ./
 CMD ["node", "./tracker.js"]

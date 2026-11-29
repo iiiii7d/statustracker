@@ -27,6 +27,9 @@ export default defineNuxtConfig({
       scan: true,
     },
   },
+  fonts: {
+    provider: "fontsource",
+  },
 
   nitro: {
     compressPublicAssets: true,
@@ -36,6 +39,7 @@ export default defineNuxtConfig({
     public: {
       clientVersion: pkg.version,
     },
+    fontDir: `${import.meta.dirname}/public/_nuxt/fonts`,
   },
 
   components: ["~/components"],

@@ -9,6 +9,26 @@ services:
       - "pgdata:/var/lib/postgresql"
     ports:
       - "5432:5432"
+  statustracker-tracker:
+    build:
+      dockerfile: tracker.Dockerfile
+    volumes:
+      - "./config.json:/app/config.json"
+    depends_on:
+      - postgres
+    profiles:
+      - statustracker
+  statustracker-viewer:
+    build:
+      dockerfile: viewer.Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - "./config.json:/app/config.json"
+    depends_on:
+      - postgres
+    profiles:
+      - statustracker
 
 volumes:
   pgdata:

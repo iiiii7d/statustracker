@@ -4,6 +4,7 @@ import { getPercentOnlineChart } from "shared/backend/db/percentOnline.ts";
 import logger from "shared/logger.ts";
 import { now } from "shared/index.ts";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+import { FONT_DIR } from "#server/routes/chart/index.ts";
 
 export const schema = z
   .object({
@@ -33,5 +34,5 @@ export default defineHandler(async (event) => {
     schema.parse(body),
   );
 
-  return getPercentOnlineChart(from, to, chartDimensions);
+  return getPercentOnlineChart(from, to, chartDimensions, FONT_DIR);
 });
