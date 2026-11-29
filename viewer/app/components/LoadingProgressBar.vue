@@ -4,7 +4,7 @@ import { loading } from "~/state.ts";
 
 <template>
   <UProgress
-    class="sticky w-3/4 left-1/8 top-0 transition-transform -translate-y-2 duration-500"
+    class="sticky w-full top-0 transition-transform -translate-y-2 duration-500 z-10"
     :class="{ 'translate-y-4': loading !== 0 }"
   />
 </template>
