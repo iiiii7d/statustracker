@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.0-beta.8 (20261130)
+
+- fix additional white bar in % online chart
+- fix off-centre loading progress bar
+
 ## v4.0.0-beta.7 (20261129)
 
 - no longer bundle nunito fonts in tracker
