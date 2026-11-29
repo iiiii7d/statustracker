@@ -5,7 +5,6 @@ import type { PercentOnlineAPI } from "../../api.ts";
 import { Canvas } from "skia-canvas";
 import { getPercentOnlineChartOption } from "../../chart/percentOnline.ts";
 import config from "../config.ts";
-import { loadFonts } from "../index.ts";
 
 export async function getPercentOnline(
   from: dt.ZonedDateTime,
@@ -51,14 +50,11 @@ export async function getPercentOnline(
   );
 }
 
-// eslint-disable-next-line max-params
 export async function getPercentOnlineChart(
   from: dt.ZonedDateTime,
   to: dt.ZonedDateTime,
   chartDimensions: [number, number],
-  fontsDir: string,
 ): Promise<Buffer<ArrayBufferLike>> {
-  await loadFonts(fontsDir);
   const canvas = new Canvas(...chartDimensions);
   const chart = echarts.init(canvas as never);
 

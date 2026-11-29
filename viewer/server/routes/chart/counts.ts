@@ -4,7 +4,6 @@ import { getCountsChart } from "shared/backend/db/counts.ts";
 import logger from "shared/logger.ts";
 import { now } from "shared/index.ts";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
-import { FONT_DIR } from "#server/routes/chart/index.ts";
 
 const schema = z
   .object({
@@ -50,5 +49,5 @@ export default defineHandler(async (event) => {
     (body) => schema.parse(body),
   );
 
-  return getCountsChart(from, to, movingAverages, chartDimensions, FONT_DIR);
+  return getCountsChart(from, to, movingAverages, chartDimensions);
 });

@@ -6,7 +6,6 @@ import * as echarts from "echarts";
 import type { CountsAPI } from "../../api.ts";
 import { Canvas } from "skia-canvas";
 import { getCountsChartOption, getSeries } from "../../chart/counts.ts";
-import { loadFonts } from "../index.ts";
 
 // eslint-disable-next-line max-lines-per-function
 export async function getCounts(
@@ -70,9 +69,7 @@ export async function getCountsChart(
   to: dt.ZonedDateTime,
   movingAverages: number[],
   chartDimensions: [number, number],
-  fontsDir: string,
 ): Promise<Buffer<ArrayBufferLike>> {
-  await loadFonts(fontsDir);
   const canvas = new Canvas(...chartDimensions);
   const chart = echarts.init(canvas as never);
 

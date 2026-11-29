@@ -5,8 +5,6 @@ import type * as dt from "@internationalized/date";
 import logger from "shared/logger.ts";
 import { now } from "shared/index.ts";
 
-const FONT_DIR = process.env.FONT_DIR ?? `${import.meta.dirname}/fonts`;
-
 interface Params {
   from: dt.ZonedDateTime;
   to: dt.ZonedDateTime;
@@ -58,7 +56,6 @@ async function formatMessage(input: string, params: Params): Promise<string> {
       params.to,
       params.webhook.movingAverages,
       params.webhook.chartDimensions,
-      FONT_DIR,
     );
     output = output.replaceAll(
       "%countsChartBase64%",
@@ -70,7 +67,6 @@ async function formatMessage(input: string, params: Params): Promise<string> {
       params.from,
       params.to,
       params.webhook.chartDimensions,
-      FONT_DIR,
     );
     output = output.replaceAll(
       "%percentOnlineChartBase64%",
@@ -126,7 +122,6 @@ export default async function task(id: string) {
             to,
             webhook.movingAverages,
             webhook.chartDimensions,
-            FONT_DIR,
           ),
         );
         formData.append(
@@ -138,12 +133,7 @@ export default async function task(id: string) {
       }
       if (webhook.percentOnlineChart !== false) {
         const percentOnlineChart = Buffer.from(
-          await getPercentOnlineChart(
-            from,
-            to,
-            webhook.chartDimensions,
-            FONT_DIR,
-          ),
+          await getPercentOnlineChart(from, to, webhook.chartDimensions),
         );
         formData.append(
           `files[${fileI}]`,

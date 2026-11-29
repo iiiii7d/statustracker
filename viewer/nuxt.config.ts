@@ -39,7 +39,6 @@ export default defineNuxtConfig({
     public: {
       clientVersion: pkg.version,
     },
-    fontDir: `${import.meta.dirname}/public/_nuxt/fonts`,
   },
 
   components: ["~/components"],
