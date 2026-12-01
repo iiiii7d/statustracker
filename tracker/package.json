@@ -27,5 +27,5 @@
     "vite-plugin-native-modules": "2.4.3",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.24.0"
 }
