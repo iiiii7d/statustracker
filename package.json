@@ -53,5 +53,5 @@
   "overrides": {
     "glob": "14.0.7"
   },
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.25.1"
 }
