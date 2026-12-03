@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.1.41 (20261203)
+
+- upgrade dependencies
+
 ## v3.1.40 (20261119)
 
 - upgrade dependencies
