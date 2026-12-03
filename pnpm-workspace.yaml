@@ -10,7 +10,7 @@ minimumReleaseAge: 4320
 minimumReleaseAgeStrict: false
 
 overrides:
-  glob: 14.0.7
+  glob: 15.0.0
 
 packages:
   - viewer
