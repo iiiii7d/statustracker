@@ -51,7 +51,7 @@
     "puppeteer": "25.19.0"
   },
   "overrides": {
-    "glob": "14.0.7"
+    "glob": "15.0.0"
   },
   "packageManager": "pnpm@12.24.0"
 }
