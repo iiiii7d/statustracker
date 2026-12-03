@@ -29,4 +29,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -r /var/lib/apt/lists/* && apt-get clean
 
 COPY --from=build app/tracker/dist/ ./
+
+RUN useradd -u 1001 runner
+USER 1001
+
 CMD ["node", "./tracker.js"]

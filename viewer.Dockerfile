@@ -29,5 +29,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -r /var/lib/apt/lists/* && apt-get clean
 
 COPY --from=build /app/viewer/.output/ ./
+
+RUN useradd -u 1001 runner
+USER 1001
+
 EXPOSE 3000
 CMD ["node", "./server/index.mjs"]
