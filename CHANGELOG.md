@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.0-beta.9 (20261204)
+
+- upgrade dependencies
+  - upgrade `cross-spawn`
+
 ## v4.0.0-beta.8 (20261130)
 
 - fix additional white bar in % online chart
