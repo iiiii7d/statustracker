@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.1.42 (20261204)
+
+- upgrade dependencies
+  - bump `cross-spawn`
+
 ## v3.1.41 (20261203)
 
 - upgrade dependencies
