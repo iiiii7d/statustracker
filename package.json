@@ -48,7 +48,7 @@
   "optionalDependencies": {
     "cron-parser": "5.10.7",
     "discord.js": "14.28.1",
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.0.0"
   },
   "overrides": {
     "glob": "15.0.0"
