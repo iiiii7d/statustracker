@@ -23,7 +23,7 @@
     "pg": "8.23.1",
     "rolldown": "1.3.4",
     "shared": "workspace:../shared",
-    "skia-canvas": "4.0.1",
+    "skia-canvas": "4.0.2",
     "vite-plugin-native-modules": "2.4.3",
     "zod": "4.6.7"
   },
