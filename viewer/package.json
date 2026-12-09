@@ -42,5 +42,5 @@
     "@vitejs/devtools-rolldown": "0.9.1",
     "@vitejs/devtools-vite": "0.9.1"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.27.0"
 }
