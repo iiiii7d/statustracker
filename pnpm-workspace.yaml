@@ -10,7 +10,7 @@ minimumReleaseAge: 4320
 minimumReleaseAgeStrict: false
 
 overrides:
-  glob: 15.0.0
+  glob: 15.0.2
   "@oxc-project/types": 0.159.0
 
 packages:
