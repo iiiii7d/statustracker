@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "1.2.165",
-    "@iconify-json/simple-icons": "1.2.105",
+    "@iconify-json/simple-icons": "1.2.106",
     "@internationalized/date": "3.12.4",
     "@nuxt/ui": "4.13.1",
     "@tsconfig/strictest": "2.0.9",
