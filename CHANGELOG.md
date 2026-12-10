@@ -6,7 +6,6 @@
 - use a `ToggleGroup` for rolling averages card
 - rework styling around presets in date card
 - update links
--
 
 ## v4.0.0-beta.9 (20261204)
 
