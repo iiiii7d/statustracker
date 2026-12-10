@@ -35,17 +35,16 @@ watchDebounced(
     if (dateInvalid.value) return;
     counts.value = new Map<number, CountsAPI>(
       await Promise.all(
-        shownMovingAverages.value
-          .map(async (ma) => {
-            const data = await $fetch("/counts", {
-              query: {
-                from: from.value!.toAbsoluteString(),
-                to: to.value!.toAbsoluteString(),
-                movingAverage: ma,
-              },
-            });
-            return [ma, data ? countsAPI.de(data!) : []] as const;
-          }),
+        shownMovingAverages.value.map(async (ma) => {
+          const data = await $fetch("/counts", {
+            query: {
+              from: from.value!.toAbsoluteString(),
+              to: to.value!.toAbsoluteString(),
+              movingAverage: ma,
+            },
+          });
+          return [ma, data ? countsAPI.de(data!) : []] as const;
+        }),
       ),
     );
   }),
