@@ -15,15 +15,6 @@ Track players on a Minecraft server through their [Dynmap](https://www.spigotmc.
 6. Run the tracker: `node tracker/dist/tracker.js`
 7. Run the web server ("viewer"): `node viewer/.output/server/index.mjs`
 
-## Usage with Docker
-
-1. Set up a [Postgres](https://www.postgresql.org/) database somewhere
-2. `docker pull ghcr.io/iiiii7d/statustracker4:latest`
-3. Create `config.json` (or any other name) in a convenient location (see below for configuration) and take note of its path
-4. `docker run -dp <host_port>:3000 -v <host_config_path>:config.json ghcr.io/iiiii7d/statustracker4:latest` where
-   - `<host_port>` is the port on the host StatusTracker will be hosted on
-   - `<host_config_path>` is the path on the host where `config.json` is
-
 ## Usage with Docker Compose
 
 ```yaml
