@@ -9,9 +9,6 @@ allowBuilds:
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: false
 
-overrides:
-  glob: 15.0.2
-  "@oxc-project/types": 0.162.0
 
 packages:
   - viewer
