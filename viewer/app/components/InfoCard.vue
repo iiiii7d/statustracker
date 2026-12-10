@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 <template>
   <UCard class="content-center">
-    <p class="font-bold text-5xl text-primary">
+    <p class="font-bold text-4xl md:text-5xl text-primary">
       StatusTracker v{{ $config.public.clientVersion }}
     </p>
     <p class="mt-2 *:mx-2">
