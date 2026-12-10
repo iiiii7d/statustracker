@@ -26,15 +26,7 @@ export const dateInvalid = computed(
   () => !from.value || !to.value || from.value.compare(to.value) >= 0,
 );
 
-export const shownMovingAverages = reactive<
-  Record<0 | 1 | 12 | 24 | 168, boolean>
->({
-  0: true,
-  1: true,
-  12: false,
-  24: false,
-  168: false,
-});
+export const shownMovingAverages = ref<(0 | 1 | 6 | 24 | 168)[]>([0, 1]);
 
 export const counts = shallowRef(new Map<number, CountsAPI>());
 watchDebounced(
@@ -43,10 +35,8 @@ watchDebounced(
     if (dateInvalid.value) return;
     counts.value = new Map<number, CountsAPI>(
       await Promise.all(
-        Object.entries(shownMovingAverages)
-          .filter(([ma, a]) => ma === "0" || a)
-          .map(async ([ma2]) => {
-            const ma = parseInt(ma2);
+        shownMovingAverages.value
+          .map(async (ma) => {
             const data = await $fetch("/counts", {
               query: {
                 from: from.value!.toAbsoluteString(),

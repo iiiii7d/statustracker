@@ -8,7 +8,7 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import VChart, { THEME_KEY } from "vue-echarts";
-import { counts, player } from "~/state.ts";
+import {counts, player} from "~/state.ts";
 import {
   getCountsChartOption,
   getPlayTimes,
