@@ -85,12 +85,14 @@ function setPreset(d: dt.DateDuration) {
         :locale="locale"
       />
     </div>
-    <p class="mt-2">
-      <span>Presets: Past </span>
-      <UButton @click="setPreset({ days: 1 })">Day</UButton>
-      <UButton @click="setPreset({ weeks: 1 })">Week</UButton>
-      <UButton @click="setPreset({ months: 1 })">Month</UButton>
-      <UButton @click="setPreset({ years: 1 })">Year</UButton>
-    </p>
+    <div class="mt-2">
+      <span>Presets: Past</span>
+      <div class="inline-flex gap-1 ml-1">
+        <UButton @click="setPreset({ days: 1 })">Day</UButton>
+        <UButton @click="setPreset({ weeks: 1 })">Week</UButton>
+        <UButton @click="setPreset({ months: 1 })">Month</UButton>
+        <UButton @click="setPreset({ years: 1 })">Year</UButton>
+      </div>
+    </div>
   </UCard>
 </template>
