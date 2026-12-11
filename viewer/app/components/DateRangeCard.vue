@@ -57,10 +57,11 @@ function setPreset(d: dt.DateDuration) {
     <div>
       <UInputDate
         v-model="from"
+        :default-value="now()"
         :hour-cycle="24"
         :is-date-unavailable="() => dateInvalid"
         :color="dateInvalid ? 'error' : 'primary'"
-        hide-time-zone
+        :hide-time-zone="true"
         :default-placeholder="
           new dt.ZonedDateTime(0, 0, 0, dt.getLocalTimeZone(), 0)
         "
@@ -75,10 +76,11 @@ function setPreset(d: dt.DateDuration) {
     <div>
       <UInputDate
         v-model="to"
+        :default-value="now()"
         :hour-cycle="24"
         :is-date-unavailable="() => dateInvalid"
         :color="dateInvalid ? 'error' : 'primary'"
-        hide-time-zone
+        :hide-time-zone="true"
         :default-placeholder="
           new dt.ZonedDateTime(0, 0, 0, dt.getLocalTimeZone(), 0)
         "

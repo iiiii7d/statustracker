@@ -5,18 +5,18 @@
       StatusTracker v{{ $config.public.clientVersion }}
     </p>
     <p class="mt-2 *:mx-2">
-      <ULink href="https://github.com/iiiii7d/statustracker">
+      <ULink to="https://github.com/iiiii7d/statustracker">
         <UIcon name="simple-icons:github" class="size-4 translate-y-0.5" />
         GitHub
       </ULink>
-      <ULink href="https://tangled.org/7d.fyi/statustracker">
+      <ULink to="https://tangled.org/7d.fyi/statustracker">
         <UIcon
           name="lucide:mirror-rectangular"
           class="size-4 translate-y-0.5"
         /><UIcon name="simple-icons:tangled" class="size-4 translate-y-0.5" />
         Tangled
       </ULink>
-      <ULink href="/licenses.txt">
+      <ULink to="/licenses.txt" :external="true">
         <UIcon name="lucide:scroll" class="size-4 translate-y-0.5" /> Licences
       </ULink>
     </p>
