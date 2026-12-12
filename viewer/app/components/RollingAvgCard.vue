@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useCountsStore } from "~/state.ts";
+import useCountsStore from "~/stores/useCountsStore.ts";
 import type { ToggleGroupItem } from "#ui/components/ToggleGroup.vue";
 
-const { shownMovingAverages } = storeToRefs(useCountsStore());
+const countsStore = useCountsStore();
 
 const items = ref<ToggleGroupItem[]>([
   {
@@ -32,7 +32,7 @@ const items = ref<ToggleGroupItem[]>([
   <UCard class="content-center">
     <p>Rolling Averages</p>
     <UToggleGroup
-      v-model="shownMovingAverages"
+      v-model="countsStore.counts"
       variant="outline"
       active-variant="solid"
       class="mt-2"

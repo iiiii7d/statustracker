@@ -8,12 +8,13 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import VChart, { THEME_KEY } from "vue-echarts";
-import { useCountsStore, usePlayerStore } from "~/state.ts";
 import {
   getCountsChartOption,
   getPlayTimes,
   getSeries,
 } from "shared/chart/counts.ts";
+import useCountsStore from "~/stores/useCountsStore.ts";
+import usePlayerStore from "~/stores/usePlayerStore.ts";
 
 use([
   GridComponent,
@@ -25,13 +26,15 @@ use([
 provide(THEME_KEY, "dark");
 
 const { data: categories } = await useFetch("/categories");
-const { counts } = storeToRefs(useCountsStore());
-const { player } = storeToRefs(usePlayerStore());
+const countsStore = useCountsStore();
+const playerStore = usePlayerStore();
 
-const series = computed(() => getSeries(counts.value!, categories.value!));
+const series = computed(() =>
+  getSeries(countsStore.counts!, categories.value!),
+);
 const playTimes = computed(() =>
-  player.value?.ty === "success" && player.value.playTimes
-    ? getPlayTimes(player.value.playTimes)
+  playerStore.player?.ty === "success" && playerStore.player.playTimes
+    ? getPlayTimes(playerStore.player.playTimes)
     : undefined,
 );
 const option = computed(() =>

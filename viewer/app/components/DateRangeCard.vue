@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { useCountsStore } from "~/state.ts";
+import useCountsStore from "~/stores/useCountsStore.ts";
 import * as dt from "@internationalized/date";
 import { z } from "zod";
 
 import { now } from "shared/index.ts";
 
 const { locale } = new Intl.NumberFormat().resolvedOptions();
-const { from, to, dateInvalid } = storeToRefs(useCountsStore());
+const countsStore = useCountsStore();
 
 const initFromTo = computed(() => {
   const { query: routeQuery } = useRoute();
@@ -40,28 +40,31 @@ const initFromTo = computed(() => {
 });
 
 onMounted(() => {
-  from.value = initFromTo.value.from;
-  to.value = initFromTo.value.to;
+  countsStore.from = initFromTo.value.from;
+  countsStore.to = initFromTo.value.to;
 });
 
 function setPreset(d: dt.DateDuration) {
-  from.value = now().subtract(d);
-  to.value = now();
+  countsStore.from = now().subtract(d);
+  countsStore.to = now();
 }
 </script>
 
 <template>
   <UCard
     class="flex flex-col justify-center"
-    :class="{ 'ring-error': dateInvalid && from && to }"
+    :class="{
+      'ring-error':
+        countsStore.dateInvalid && countsStore.from && countsStore.to,
+    }"
   >
     <div>
       <UInputDate
-        v-model="from"
+        v-model="countsStore.from"
         :default-value="now()"
         :hour-cycle="24"
-        :is-date-unavailable="() => dateInvalid"
-        :color="dateInvalid ? 'error' : 'primary'"
+        :is-date-unavailable="() => countsStore.dateInvalid"
+        :color="countsStore.dateInvalid ? 'error' : 'primary'"
         :hide-time-zone="true"
         :default-placeholder="
           new dt.ZonedDateTime(0, 0, 0, dt.getLocalTimeZone(), 0)
@@ -72,15 +75,18 @@ function setPreset(d: dt.DateDuration) {
     <UIcon
       name="lucide:arrow-down"
       class="size-5 mt-1.5"
-      :class="{ 'text-error': dateInvalid && from && to }"
+      :class="{
+        'text-error':
+          countsStore.dateInvalid && countsStore.from && countsStore.to,
+      }"
     />
     <div>
       <UInputDate
-        v-model="to"
+        v-model="countsStore.to"
         :default-value="now()"
         :hour-cycle="24"
-        :is-date-unavailable="() => dateInvalid"
-        :color="dateInvalid ? 'error' : 'primary'"
+        :is-date-unavailable="() => countsStore.dateInvalid"
+        :color="countsStore.dateInvalid ? 'error' : 'primary'"
         :hide-time-zone="true"
         :default-placeholder="
           new dt.ZonedDateTime(0, 0, 0, dt.getLocalTimeZone(), 0)
