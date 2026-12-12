@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.0.0-beta.11 (20261212)
+
+- upgrade dependencies
+- fix hydration errors
+- range duration formatting for webhook messages
+- decrease font size of % online chart
+
 ## v4.0.0-beta.10 (20261211)
 
 - upgrade dependencies
