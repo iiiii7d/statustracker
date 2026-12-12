@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { from, to, dateInvalid } from "~/state.ts";
+import { useCountsStore } from "~/state.ts";
 import * as dt from "@internationalized/date";
 import { z } from "zod";
 
 import { now } from "shared/index.ts";
 
 const { locale } = new Intl.NumberFormat().resolvedOptions();
+const { from, to, dateInvalid } = storeToRefs(useCountsStore());
 
 const initFromTo = computed(() => {
   const { query: routeQuery } = useRoute();

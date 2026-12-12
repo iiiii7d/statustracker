@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { shownMovingAverages } from "~/state.ts";
+import { useCountsStore } from "~/state.ts";
 import type { ToggleGroupItem } from "#ui/components/ToggleGroup.vue";
+
+const { shownMovingAverages } = storeToRefs(useCountsStore());
 
 const items = ref<ToggleGroupItem[]>([
   {

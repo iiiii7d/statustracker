@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { player, playerUsername } from "~/state.ts";
+import { usePlayerStore } from "~/state.ts";
+
+const { player, playerUsername } = storeToRefs(usePlayerStore());
 
 const playDuration = computed(() => {
   if (player.value?.ty !== "success") {

@@ -5,12 +5,13 @@ import { GridComponent, TitleComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import VChart, { THEME_KEY } from "vue-echarts";
 import { getPercentOnlineChartOption } from "shared/chart/percentOnline.ts";
-import { percentages } from "~/state.ts";
+import { usePercentagesStore } from "~/state.ts";
 
 use([GridComponent, BarChart, TitleComponent, CanvasRenderer]);
 provide(THEME_KEY, "dark");
 
 const { data: categories } = await useFetch("/categories");
+const { percentages } = storeToRefs(usePercentagesStore());
 
 const option = computed(() =>
   getPercentOnlineChartOption(categories.value!, percentages.value),

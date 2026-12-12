@@ -8,7 +8,7 @@ import {
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import VChart, { THEME_KEY } from "vue-echarts";
-import { counts, player } from "~/state.ts";
+import { useCountsStore, usePlayerStore } from "~/state.ts";
 import {
   getCountsChartOption,
   getPlayTimes,
@@ -25,6 +25,8 @@ use([
 provide(THEME_KEY, "dark");
 
 const { data: categories } = await useFetch("/categories");
+const { counts } = storeToRefs(useCountsStore());
+const { player } = storeToRefs(usePlayerStore());
 
 const series = computed(() => getSeries(counts.value!, categories.value!));
 const playTimes = computed(() =>
