@@ -12,6 +12,8 @@ interface Params {
   webhook: NonNullable<Config["webhooks"]>["schedules"][string];
 }
 
+const durationFormatter = new Intl.DurationFormat("en", { style: "narrow" });
+
 // eslint-disable-next-line max-lines-per-function
 async function formatMessage(input: string, params: Params): Promise<string> {
   let output = input
@@ -34,10 +36,7 @@ async function formatMessage(input: string, params: Params): Promise<string> {
       ).slice(1, -1),
     )
     .replaceAll("%id%", JSON.stringify(params.id).slice(1, -1))
-    .replaceAll(
-      "%range%",
-      JSON.stringify(JSON.stringify(params.webhook.range)).slice(1, -1),
-    )
+    .replaceAll("%range%", durationFormatter.format(params.webhook.range))
     .replaceAll(
       "%from%",
       Math.round(params.from.toDate().getTime() / 1000).toString(),
@@ -46,9 +45,6 @@ async function formatMessage(input: string, params: Params): Promise<string> {
       "%to%",
       Math.round(params.to.toDate().getTime() / 1000).toString(),
     );
-
-  // eslint-disable-next-line no-warning-comments
-  // todo formatting of range
 
   if (output.includes("%countsChartBase64%")) {
     const countsChart = await getCountsChart(

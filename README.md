@@ -120,7 +120,7 @@ Supports [JSON5](https://json5.org/).
         //   %countsChartUrl%: URL to chart of counts with from/to/moving average options
         //   %percentOnlineChartUrl%: URL to chart of % of people online within the range with from/to/moving average options
         //   %id%: Identifier of this schedule (e.g. `daily`)
-        //   %range%: Human readable range (e.g. `1 day`) (TODO stringified JSON for now)
+        //   %range%: Human readable range (e.g. `1 day`)
         //   %from%: Earliest timestamp reported (unix timestamp)
         //   %to%: Latest timestamp reported, aka now (unix timestamp)
         //   %countsChartBase64%: base 64 of chart of counts
