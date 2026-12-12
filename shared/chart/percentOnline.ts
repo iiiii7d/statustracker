@@ -41,7 +41,7 @@ export function getPercentOnlineChartOption(
         label: {
           show: true,
           formatter: "{b}: {c}%",
-          fontSize: 30,
+          fontSize: 20,
         },
       },
     ],
