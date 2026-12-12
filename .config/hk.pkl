@@ -4,7 +4,7 @@ import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11+2.16.0/hk@
 import "package://github.com/iiiii7d/hk/releases/download/v2026.12.11+2.16.0/hk@2026.12.11+2.16.0#/Misc.pkl"
 
 local init = new Step {
-    check = "pnpm ci"
+    check = "pnpm i --frozen-lockfile"
     exclusive = true
 }
 
