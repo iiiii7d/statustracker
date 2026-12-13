@@ -4,7 +4,7 @@
     <p class="font-bold text-4xl md:text-5xl text-primary">
       StatusTracker v{{ $config.public.clientVersion }}
     </p>
-    <p class="mt-2 *:mx-2">
+    <p class="flex justify-center gap-4 *:leading-none">
       <ULink to="https://github.com/iiiii7d/statustracker">
         <UIcon name="simple-icons:github" class="size-4 translate-y-0.5" />
         GitHub
