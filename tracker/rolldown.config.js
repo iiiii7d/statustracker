@@ -1,33 +1,30 @@
 import { defineConfig } from "rolldown";
 import nativeFilePlugin from "vite-plugin-native-modules";
 
+/** @type {import("rolldown").RolldownOptions} */
+const common = {
+  output: {
+    dir: "dist/",
+    minify: import.meta.env === "production",
+    codeSplitting: false,
+  },
+  platform: "node",
+};
+
 export default defineConfig([
   {
+    ...common,
     input: "src/tracker.ts",
-    output: {
-      dir: "dist/",
-      minify: import.meta.env === "production",
-      codeSplitting: false,
-    },
-    platform: "node",
     plugins: [nativeFilePlugin()],
   },
   {
+    ...common,
     input: "src/tasks/recalculateCounts.ts",
-    output: {
-      dir: "dist/",
-      minify: import.meta.env === "production",
-      codeSplitting: false,
-    },
     platform: "node",
   },
   {
+    ...common,
     input: "src/tasks/recalculatePlayerJoinTimes.ts",
-    output: {
-      dir: "dist/",
-      minify: import.meta.env === "production",
-      codeSplitting: false,
-    },
     platform: "node",
   },
 ]);
