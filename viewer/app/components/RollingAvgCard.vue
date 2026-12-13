@@ -32,7 +32,7 @@ const items = ref<ToggleGroupItem[]>([
   <UCard class="content-center">
     <p>Rolling Averages</p>
     <UToggleGroup
-      v-model="countsStore.counts"
+      v-model="countsStore.shownMovingAverages"
       variant="outline"
       active-variant="solid"
       class="mt-2"
