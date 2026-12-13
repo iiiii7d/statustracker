@@ -11,7 +11,13 @@ try {
 export default defineNuxtConfig({
   compatibilityDate: "2026-12-01",
   future: { compatibilityVersion: 5 },
-  devtools: { enabled: true },
+  devtools: {
+    enabled: true,
+
+    timeline: {
+      enabled: true,
+    },
+  },
 
   app: {
     head: {
@@ -46,6 +52,14 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: {
       extends: ["../../tsconfig.json"],
+    },
+  },
+
+  vite: {
+    build: {
+      rolldownOptions: {
+        devtools: {},
+      },
     },
   },
 
