@@ -3,18 +3,20 @@ import useCountsStore from "~/stores/counts.ts";
 import { wrapLoading } from "~/stores/index.ts";
 import type { PercentOnlineAPI } from "shared/api.ts";
 
-export default defineStore("percentages", () => {
+const usePercentagesStore = defineStore("percentages", () => {
   const percentages = shallowRef<PercentOnlineAPI>({});
-  const { from, to, dateInvalid } = storeToRefs(useCountsStore());
+
+  const countsStore = useCountsStore();
+  const { from, to } = storeToRefs(countsStore);
 
   watchDebounced(
     [from, to],
     wrapLoading(async () => {
-      if (dateInvalid.value) return;
+      if (countsStore.dateInvalid) return;
       percentages.value = await $fetch("/percentOnline", {
         query: {
-          from: from.value!.toAbsoluteString(),
-          to: to.value!.toAbsoluteString(),
+          from: countsStore.from!.toAbsoluteString(),
+          to: countsStore.to!.toAbsoluteString(),
         },
       });
     }),
@@ -23,3 +25,5 @@ export default defineStore("percentages", () => {
 
   return { percentages };
 });
+
+export default usePercentagesStore;

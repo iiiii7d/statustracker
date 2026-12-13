@@ -6,6 +6,6 @@ export default definePayloadPlugin(() => {
     (value) => value instanceof dt.ZonedDateTime && value.toAbsoluteString(),
   );
   definePayloadReviver("ZonedDateTime", (value) =>
-    dt.parseZonedDateTime(value),
+    dt.parseAbsoluteToLocal(value),
   );
 });

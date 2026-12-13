@@ -4,20 +4,22 @@ import { FetchError } from "ofetch";
 import { wrapLoading } from "~/stores/index.ts";
 import { playerAPI, type PlayerAPI } from "shared/api.ts";
 
-export default defineStore("player", () => {
+const usePlayerStore = defineStore("player", () => {
   const playerUsername = useState("player-username", () => "");
   const player = shallowRef<
     | ({ ty: "success"; username: string } & PlayerAPI)
     | { ty: "noPlayer"; username: string }
     | null
   >(null);
-  const { from, to, dateInvalid } = storeToRefs(useCountsStore());
+
+  const countsStore = useCountsStore();
+  const { from, to } = storeToRefs(countsStore);
 
   watchDebounced(
     [from, to, playerUsername],
     // eslint-disable-next-line max-statements
     wrapLoading(async () => {
-      if (dateInvalid.value) return;
+      if (countsStore.dateInvalid) return;
       if (!playerUsername.value) {
         player.value = null;
         return;
@@ -25,8 +27,8 @@ export default defineStore("player", () => {
       try {
         const data = await $fetch(`/player/${playerUsername.value}`, {
           query: {
-            from: from.value!.toAbsoluteString(),
-            to: to.value!.toAbsoluteString(),
+            from: countsStore.from!.toAbsoluteString(),
+            to: countsStore.to!.toAbsoluteString(),
           },
         });
         player.value = {
@@ -47,3 +49,5 @@ export default defineStore("player", () => {
 
   return { playerUsername, player };
 });
+
+export default usePlayerStore;

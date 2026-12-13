@@ -1,49 +1,12 @@
 <script setup lang="ts">
 import useCountsStore from "~/stores/counts.ts";
 import * as dt from "@internationalized/date";
-import { z } from "zod";
 
 import { now } from "shared/index.ts";
 import useDefaultLocale from "~/composables/useDefaultLocale.ts";
 
 const locale = useDefaultLocale();
 const countsStore = useCountsStore();
-
-const initFromTo = computed(() => {
-  const { query: routeQuery } = useRoute();
-  const result = z
-    .object({
-      from: z.iso
-        .datetime({ local: false, offset: true })
-        .transform((s) => dt.parseAbsoluteToLocal(s))
-        .default(now().subtract({ days: 1 })),
-      to: z.iso
-        .datetime({ local: false, offset: true })
-        .transform((s) => dt.parseAbsoluteToLocal(s))
-        .default(now().add({ minutes: 1 })),
-    })
-    .refine(
-      ({ from: f, to: t }) =>
-        !(f instanceof dt.ZonedDateTime) ||
-        !(t instanceof dt.ZonedDateTime) ||
-        f.compare(t) < 0,
-      { error: "`to` is earlier than `from`" },
-    )
-    .safeParse(routeQuery);
-  if (!result.success)
-    throw createError({
-      statusCode: 400,
-      message: z.prettifyError(result.error),
-      data: JSON.parse(result.error.message),
-    });
-
-  return result.data;
-});
-
-onMounted(() => {
-  countsStore.from = initFromTo.value.from;
-  countsStore.to = initFromTo.value.to;
-});
 
 function setPreset(d: dt.DateDuration) {
   countsStore.from = now().subtract(d);
