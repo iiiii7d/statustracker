@@ -4,8 +4,9 @@ import * as dt from "@internationalized/date";
 import { z } from "zod";
 
 import { now } from "shared/index.ts";
+import useDefaultLocale from "~/composables/useDefaultLocale.ts";
 
-const { locale } = new Intl.NumberFormat().resolvedOptions();
+const locale = useDefaultLocale();
 const countsStore = useCountsStore();
 
 const initFromTo = computed(() => {
@@ -61,7 +62,6 @@ function setPreset(d: dt.DateDuration) {
     <div>
       <UInputDate
         v-model="countsStore.from"
-        :default-value="now()"
         :hour-cycle="24"
         :is-date-unavailable="() => countsStore.dateInvalid"
         :color="countsStore.dateInvalid ? 'error' : 'primary'"
@@ -83,7 +83,6 @@ function setPreset(d: dt.DateDuration) {
     <div>
       <UInputDate
         v-model="countsStore.to"
-        :default-value="now()"
         :hour-cycle="24"
         :is-date-unavailable="() => countsStore.dateInvalid"
         :color="countsStore.dateInvalid ? 'error' : 'primary'"
