@@ -1,16 +1,13 @@
 import type { CategoriesAPI } from "shared/api.ts";
 import logger from "shared/logger.ts";
 import config from "shared/backend/config.ts";
-import * as dt from "@internationalized/date";
 import { z } from "zod";
 import { now } from "shared/index.ts";
 import { defineHandler, getValidatedQuery } from "nuxt/server";
+import { Datetime } from "shared/zod.ts";
 
 const schema = z.object({
-  asOf: z.iso
-    .datetime({ local: false, offset: true })
-    .transform((s) => dt.parseAbsoluteToLocal(s))
-    .default(now()),
+  asOf: Datetime.default(now()),
 });
 
 export default defineHandler(async (event): Promise<CategoriesAPI> => {

@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { Pool, type PoolConfig } from "pg";
-import * as dt from "@internationalized/date";
+import type * as dt from "@internationalized/date";
 import * as fs from "node:fs";
 import logger from "../logger.ts";
 import type { CategoriesAPI } from "../api.ts";
 import { now } from "../index.ts";
 import JSON5 from "json5";
+import { Datetime, UUID } from "../zod.ts";
 
 const webhookScheduleCommon = {
   cron: z.string(),
@@ -75,17 +76,11 @@ const categorySchema = z.object({
   players: z
     .union([
       z.object({
-        uuid: z.union([z.uuid(), z.string().regex(/^[0-9a-f]{32}$/u)]),
-        from: z
-          .string()
-          .transform((a) => dt.parseAbsoluteToLocal(a))
-          .optional(),
-        to: z
-          .string()
-          .transform((a) => dt.parseAbsoluteToLocal(a))
-          .optional(),
+        uuid: UUID,
+        from: Datetime.optional(),
+        to: Datetime.optional(),
       }),
-      z.union([z.uuid(), z.string().regex(/^[0-9a-f]{32}$/u)]),
+      UUID,
     ])
     .array(),
   colour: z.string().regex(/^#(?:[0-9a-f]{3}){1,2}$/u),

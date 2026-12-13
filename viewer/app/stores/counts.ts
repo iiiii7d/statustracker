@@ -1,56 +1,22 @@
 import { defineStore } from "pinia";
-import * as dt from "@internationalized/date";
+import type * as dt from "@internationalized/date";
 import { wrapLoading } from "~/stores/index.ts";
 import { countsAPI, type CountsAPI } from "shared/api.ts";
-import { z } from "zod";
-import { now } from "shared/index.ts";
-
-function useFromToParams() {
-  const { query: routeQuery } = useRoute();
-
-  const result = z
-    .object({
-      from: z.iso
-        .datetime({ local: false, offset: true })
-        .transform((s) => dt.parseAbsoluteToLocal(s))
-        .default(now().subtract({ days: 1 })),
-      to: z.iso
-        .datetime({ local: false, offset: true })
-        .transform((s) => dt.parseAbsoluteToLocal(s))
-        .default(now().add({ minutes: 1 })),
-    })
-    .refine(
-      ({ from: f, to: t }) =>
-        !(f instanceof dt.ZonedDateTime) ||
-        !(t instanceof dt.ZonedDateTime) ||
-        f.compare(t) < 0,
-      { error: "`to` is earlier than `from`" },
-    )
-    .safeParse(routeQuery);
-  if (!result.success)
-    throw createError({
-      statusCode: 400,
-      message: z.prettifyError(result.error),
-      data: JSON.parse(result.error.message),
-    });
-
-  return result.data;
-}
+import useQueryParams from "~/composables/useQueryParams.ts";
 
 const useCountsStore = defineStore("counts", () => {
   const counts = shallowRef(new Map<number, CountsAPI>());
 
-  const fromTo = useFromToParams();
+  const queryParams = useQueryParams();
   const from = useState<dt.ZonedDateTime | undefined>("from", () =>
-    shallowRef(fromTo.from),
+    shallowRef(queryParams.from),
   );
   const to = useState<dt.ZonedDateTime | undefined>("to", () =>
-    shallowRef(fromTo.to),
+    shallowRef(queryParams.to),
   );
-
-  const shownMovingAverages = useState<(0 | 1 | 6 | 24 | 168)[]>(
-    "shownMovingAverages",
-    () => [0, 1],
+  const shownMovingAverages = useState<number[]>(
+    "shown-moving-averages",
+    () => queryParams.movingAverages,
   );
 
   const dateInvalid = computed(

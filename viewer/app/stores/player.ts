@@ -3,9 +3,14 @@ import useCountsStore from "~/stores/counts.ts";
 import { FetchError } from "ofetch";
 import { wrapLoading } from "~/stores/index.ts";
 import { playerAPI, type PlayerAPI } from "shared/api.ts";
+import useQueryParams from "~/composables/useQueryParams.ts";
 
 const usePlayerStore = defineStore("player", () => {
-  const playerUsername = useState("player-username", () => "");
+  const queryParams = useQueryParams();
+  const playerUsername = useState(
+    "player-username",
+    () => queryParams.player ?? "",
+  );
   const player = shallowRef<
     | ({ ty: "success"; username: string } & PlayerAPI)
     | { ty: "noPlayer"; username: string }

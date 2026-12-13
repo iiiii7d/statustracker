@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { sql } from "kysely";
-import * as dt from "@internationalized/date";
 import db, { SQLZonedDateTime } from "shared/backend/db/index.ts";
 import { currentTimestamp, nameToUUID } from "shared/backend/index.ts";
 import { playerAPI, type PlayerAPIJson } from "shared/api.ts";
@@ -12,24 +11,14 @@ import {
   getRouterParam,
   createError,
 } from "nuxt/server";
+import { Datetime, refineFromTo } from "shared/zod.ts";
 
 const schema = z
   .object({
-    from: z.iso
-      .datetime({ local: false, offset: true })
-      .transform((a) => dt.parseAbsoluteToLocal(a)),
-    to: z.iso
-      .datetime({ local: false, offset: true })
-      .transform((a) => dt.parseAbsoluteToLocal(a))
-      .default(now()),
+    from: Datetime,
+    to: Datetime.default(now()),
   })
-  .refine(
-    ({ from: f, to: t }) =>
-      !(f instanceof dt.ZonedDateTime) ||
-      !(t instanceof dt.ZonedDateTime) ||
-      f.compare(t) < 0,
-    { error: "`to` is earlier than `from`" },
-  );
+  .check(refineFromTo);
 
 // eslint-disable-next-line max-lines-per-function
 export default defineHandler(async (event): Promise<PlayerAPIJson> => {
