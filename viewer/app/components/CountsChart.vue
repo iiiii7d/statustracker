@@ -13,8 +13,8 @@ import {
   getPlayTimes,
   getSeries,
 } from "shared/chart/counts.ts";
-import useCountsStore from "~/stores/useCountsStore.ts";
-import usePlayerStore from "~/stores/usePlayerStore.ts";
+import useCountsStore from "~/stores/counts.ts";
+import usePlayerStore from "~/stores/player.ts";
 
 use([
   GridComponent,

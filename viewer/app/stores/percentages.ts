@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import useCountsStore from "~/stores/useCountsStore.ts";
+import useCountsStore from "~/stores/counts.ts";
 import { wrapLoading } from "~/stores/index.ts";
 import type { PercentOnlineAPI } from "shared/api.ts";
 

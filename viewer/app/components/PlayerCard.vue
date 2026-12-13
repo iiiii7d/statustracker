@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import usePlayerStore from "~/stores/usePlayerStore.ts";
+import usePlayerStore from "~/stores/player.ts";
 
 const playerStore = usePlayerStore();
 

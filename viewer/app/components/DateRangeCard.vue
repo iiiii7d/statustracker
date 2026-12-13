@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useCountsStore from "~/stores/useCountsStore.ts";
+import useCountsStore from "~/stores/counts.ts";
 import * as dt from "@internationalized/date";
 import { z } from "zod";
 

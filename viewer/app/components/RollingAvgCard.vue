@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import useCountsStore from "~/stores/useCountsStore.ts";
+import useCountsStore from "~/stores/counts.ts";
 import type { ToggleGroupItem } from "#ui/components/ToggleGroup.vue";
 
 const countsStore = useCountsStore();

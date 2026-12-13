@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import useCountsStore from "~/stores/useCountsStore.ts";
+import useCountsStore from "~/stores/counts.ts";
 import { FetchError } from "ofetch";
 import { wrapLoading } from "~/stores/index.ts";
 import { playerAPI, type PlayerAPI } from "shared/api.ts";

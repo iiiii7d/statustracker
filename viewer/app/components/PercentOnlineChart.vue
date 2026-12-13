@@ -5,7 +5,7 @@ import { GridComponent, TitleComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import VChart, { THEME_KEY } from "vue-echarts";
 import { getPercentOnlineChartOption } from "shared/chart/percentOnline.ts";
-import usePercentagesStore from "~/stores/usePercentagesStore.ts";
+import usePercentagesStore from "~/stores/percentages.ts";
 
 use([GridComponent, BarChart, TitleComponent, CanvasRenderer]);
 provide(THEME_KEY, "dark");
