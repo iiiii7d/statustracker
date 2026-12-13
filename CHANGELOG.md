@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.0.0-beta.12
+
+- actually fix hydration errors
+  - make user locale known to server
+- proper wrapping of links in info card
+- factor zod schema objects into shared file
+- migrate stores to pinia
+
 ## v4.0.0-beta.11 (20261212)
 
 - upgrade dependencies
