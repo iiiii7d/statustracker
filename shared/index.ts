@@ -1,7 +1,7 @@
 import * as dt from "@internationalized/date";
 
-export function now(): dt.ZonedDateTime {
-  return dt.now(dt.getLocalTimeZone());
+export function now(tz: string = dt.getLocalTimeZone()): dt.ZonedDateTime {
+  return dt.now(tz);
 }
 
 export function hhmm(datetime: dt.AnyTime): string {

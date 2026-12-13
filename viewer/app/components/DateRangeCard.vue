@@ -2,15 +2,16 @@
 import useCountsStore from "~/stores/counts.ts";
 import * as dt from "@internationalized/date";
 
-import { now } from "shared/index.ts";
 import useDefaultLocale from "~/composables/useDefaultLocale.ts";
+import useNow from "~/composables/useNow.ts";
 
 const locale = useDefaultLocale();
 const countsStore = useCountsStore();
+const now = useNow();
 
 function setPreset(d: dt.DateDuration) {
-  countsStore.from = now().subtract(d);
-  countsStore.to = now();
+  countsStore.from = now.subtract(d);
+  countsStore.to = now;
 }
 </script>
 

@@ -1,14 +1,15 @@
-import { now } from "shared/index.ts";
 import { Datetime, refineFromTo, MovingAverages } from "shared/zod.ts";
 import { z } from "zod";
+import useNow from "~/composables/useNow.ts";
 
 export default () => {
   const { query: routeQuery } = useRoute();
+  const now = useNow();
 
   const result = z
     .object({
-      from: Datetime.default(now().subtract({ days: 1 })),
-      to: Datetime.default(now().add({ minutes: 1 })),
+      from: Datetime.default(now.subtract({ days: 1 })),
+      to: Datetime.default(now.add({ minutes: 1 })),
       movingAverages: MovingAverages,
       player: z.string().nonempty().optional(),
     })

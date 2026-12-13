@@ -68,6 +68,7 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@vueuse/nuxt",
     "@pinia/nuxt",
+    "nuxt-time-zone",
     ...(nuxtEslintExists ? ["@nuxt/eslint"] : []),
   ],
 });
