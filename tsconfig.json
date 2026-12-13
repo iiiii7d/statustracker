@@ -1,6 +1,6 @@
 {
   "extends": ["@tsconfig/strictest"],
-  "include": ["eslint.config.js", "shared/**/*"],
+  "include": ["eslint.config.js"],
   "compilerOptions": {
     "noPropertyAccessFromIndexSignature": false,
     "allowImportingTsExtensions": true,

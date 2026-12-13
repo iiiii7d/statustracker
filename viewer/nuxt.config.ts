@@ -40,6 +40,14 @@ export default defineNuxtConfig({
       clientVersion: pkg.version,
     },
   },
+  pinia: {
+    storesDirs: ["app/stores/**"],
+  },
+  typescript: {
+    tsConfig: {
+      extends: ["../../tsconfig.json"],
+    },
+  },
 
   components: ["~/components"],
   modules: [

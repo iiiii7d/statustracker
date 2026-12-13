@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { usePlayerStore } from "~/state.ts";
+import usePlayerStore from "~/stores/usePlayerStore.ts";
 
-const { player, playerUsername } = storeToRefs(usePlayerStore());
+const playerStore = usePlayerStore();
 
 const playDuration = computed(() => {
-  if (player.value?.ty !== "success") {
+  if (playerStore.player?.ty !== "success") {
     return null;
   }
-  const h = Math.floor(player.value.playDuration / 60);
-  const m = player.value.playDuration % 60;
+  const h = Math.floor(playerStore.player.playDuration / 60);
+  const m = playerStore.player.playDuration % 60;
   return `${h}h ${m}min`;
 });
 </script>
@@ -18,36 +18,44 @@ const playDuration = computed(() => {
     <p><label for="player">Show play time for</label></p>
     <UInput
       id="player"
-      v-model="playerUsername"
+      v-model="playerStore.playerUsername"
       class="mt-2"
       placeholder="player username"
     >
-      <template v-if="playerUsername" #trailing>
+      <template v-if="playerStore.playerUsername" #trailing>
         <UIcon
           class="cursor-pointer"
           name="lucide:x"
-          @click="playerUsername = ''"
+          @click="playerStore.playerUsername = ''"
         />
       </template>
     </UInput>
 
-    <UCollapsible :open="playerUsername !== ''" class="mt-2">
+    <UCollapsible :open="playerStore.playerUsername !== ''" class="mt-2">
       <template #content>
-        <template v-if="player?.username !== playerUsername"
+        <template
+          v-if="playerStore.player?.username !== playerStore.playerUsername"
           >Loading...</template
         >
-        <template v-else-if="player?.ty === 'noPlayer'">
-          No such player <b>{{ playerUsername }}</b>
+        <template v-else-if="playerStore.player?.ty === 'noPlayer'">
+          No such player <b>{{ playerStore.playerUsername }}</b>
         </template>
         <template
-          v-else-if="player?.ty === 'success' && player.playTimes.length === 0"
+          v-else-if="
+            playerStore.player?.ty === 'success' &&
+            playerStore.player.playTimes.length === 0
+          "
         >
-          <b>{{ playerUsername }}</b> did not join within this time period
+          <b>{{ playerStore.playerUsername }}</b> did not join within this time
+          period
         </template>
         <template
-          v-else-if="player?.ty === 'success' && player.playDuration !== 0"
+          v-else-if="
+            playerStore.player?.ty === 'success' &&
+            playerStore.player.playDuration !== 0
+          "
         >
-          <b>{{ playerUsername }}</b> played for
+          <b>{{ playerStore.playerUsername }}</b> played for
           <b>{{ playDuration }}</b> within this time period
         </template>
       </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { loading } from "~/state.ts";
+import { loading } from "~/stores/index.ts";
 </script>
 
 <template>
