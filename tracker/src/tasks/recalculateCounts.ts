@@ -1,0 +1,128 @@
+import type * as dt from "@internationalized/date";
+import config from "shared/backend/config.ts";
+import db, {
+  SQLZonedDateTime,
+  type Database,
+} from "shared/backend/db/index.ts";
+import { sql, type Transaction, type UpdateResult } from "kysely";
+import { now } from "shared/index.ts";
+import logger from "shared/logger.ts";
+
+function getImportantDates(): dt.ZonedDateTime[] {
+  const out = Object.values(config.categories).flatMap((catInfo) =>
+    catInfo.players.flatMap((player) =>
+      typeof player === "string"
+        ? []
+        : [
+            ...(player.from ? [player.from] : []),
+            ...(player.to ? [player.to] : []),
+          ],
+    ),
+  );
+  out.sort((a, b) => a.compare(b));
+  return out.filter((a, i, arr) => i !== 0 && a.compare(arr[i - 1]!) !== 0);
+}
+
+function getBatches(
+  dates: dt.ZonedDateTime[],
+): [dt.ZonedDateTime | null, dt.ZonedDateTime | null][] {
+  if (dates.length === 0) return [[null, null] as const];
+  const batches: [dt.ZonedDateTime | null, dt.ZonedDateTime | null][] = [
+    [null, dates[0]!] as const,
+  ];
+  for (let i = 1; i < dates.length; i += 1) {
+    batches.push([dates[i - 1]!, dates[i]!] as const);
+  }
+  batches.push([dates[dates.length - 1]!, null] as const);
+  return batches;
+}
+
+// eslint-disable-next-line max-params
+function getQuery(
+  trx: Transaction<Database>,
+  from: dt.ZonedDateTime | null,
+  to: dt.ZonedDateTime | null,
+  category?: { name: string; uuids: string[] },
+): Promise<UpdateResult[]> {
+  let query = trx.updateTable("counts").set((eb) => {
+    let subQuery = eb
+      .selectFrom("players")
+      .select((eb2) => eb2.fn.count<number>("uuid").distinct().as("count"))
+      .where((eb2) =>
+        eb2.between(
+          "counts.timestamp",
+          sql.ref<dt.ZonedDateTime>("players.from"),
+          sql<dt.ZonedDateTime>`players.to - INTERVAL '1 min'`,
+        ),
+      );
+    if (category !== undefined) {
+      subQuery = subQuery.where("uuid", "in", category.uuids);
+    }
+    return {
+      value: subQuery,
+    };
+  });
+  if (from !== null && to !== null) {
+    query = query.where((eb) =>
+      eb.between(
+        "timestamp",
+        new SQLZonedDateTime(from),
+        new SQLZonedDateTime(to),
+      ),
+    );
+  } else if (from !== null) {
+    query = query.where("timestamp", ">=", new SQLZonedDateTime(from));
+  } else if (to !== null) {
+    query = query.where(
+      "timestamp",
+      "<",
+      new SQLZonedDateTime(to!.subtract({ minutes: 1 })),
+    );
+  }
+  query = query.where("category", "=", category?.name ?? "all");
+  return query.execute();
+}
+
+export async function recalculateCounts() {
+  const importantDates = getImportantDates();
+  logger.success("Retrieved important dates");
+  logger.debug(importantDates);
+
+  const batches = getBatches(importantDates);
+  logger.success("Calculated batches");
+  logger.debug(batches);
+
+  await db.transaction().execute(async (trx) => {
+    await Promise.all(
+      batches.flatMap(([from, to]) => {
+        // eslint-disable-next-line init-declarations
+        let categories;
+        if (from === null) {
+          if (to === null) {
+            categories = config.categoriesAsOf(now());
+          } else {
+            categories = config.categoriesAsOf(to.subtract({ minutes: 1 }));
+          }
+        } else {
+          categories = config.categoriesAsOf(from);
+        }
+
+        const out = [getQuery(trx, from, to)];
+        out.push(
+          ...Object.entries(categories).map(([name, { uuids }]) =>
+            getQuery(trx, from, to, { name, uuids }),
+          ),
+        );
+
+        logger.success(`Constructed queries for batch: ${from} -> ${to}`);
+        return out;
+      }),
+    );
+    logger.info("Constructed all queries, executing transaction...");
+  });
+  logger.success("Executed transaction");
+}
+
+if (import.meta.main) {
+  await recalculateCounts();
+}
