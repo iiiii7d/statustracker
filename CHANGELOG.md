@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.0.0-beta.13
+
+- upgrade dependencies
+- fix hydration errors for timezone difference between server and client
+- first draft for player count recalculation
+
 ## v4.0.0-beta.12
 
 - actually fix hydration errors
