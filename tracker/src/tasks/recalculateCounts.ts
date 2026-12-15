@@ -124,5 +124,10 @@ export async function recalculateCounts() {
 }
 
 if (import.meta.main) {
+  logger.warn("NOT TESTED! RUN AT YOUR OWN RISK");
+  logger.warn("This script will start in 10 seconds...");
+  await new Promise((res) => {
+    setTimeout(res, 10000);
+  });
   await recalculateCounts();
 }
