@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.0-beta.14
+
+- upgrade dependencies
+  - upgrade node to 26.15.1
+
 ## v4.0.0-beta.13
 
 - upgrade dependencies
