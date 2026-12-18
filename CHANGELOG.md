@@ -1,17 +1,17 @@
 # Changelog
 
-## v4.0.0-beta.14
+## v4.0.0-beta.14 (20261218)
 
 - upgrade dependencies
   - upgrade node to 26.15.1
 
-## v4.0.0-beta.13
+## v4.0.0-beta.13 (20261215)
 
 - upgrade dependencies
 - fix hydration errors for timezone difference between server and client
 - first draft for player count recalculation
 
-## v4.0.0-beta.12
+## v4.0.0-beta.12 (20261213)
 
 - actually fix hydration errors
   - make user locale known to server
