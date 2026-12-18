@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.1.43 (20261218)
+
+- upgrade dependencies
+  - upgrade node to 26.15.1
+
 ## v3.1.42 (20261204)
 
 - upgrade dependencies
