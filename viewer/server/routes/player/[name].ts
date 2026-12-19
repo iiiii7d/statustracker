@@ -71,7 +71,7 @@ export default defineHandler(async (event): Promise<PlayerAPIJson> => {
             .then(currentTimestamp)
             .when("leave", ">", new SQLZonedDateTime(to))
             .then(new SQLZonedDateTime(to))
-            .else(sql.ref("leave"))
+            .else(eb.ref("leave"))
             .end()
             .as("leave"),
         )
@@ -80,7 +80,7 @@ export default defineHandler(async (event): Promise<PlayerAPIJson> => {
             .case()
             .when("join", "<", new SQLZonedDateTime(from))
             .then(new SQLZonedDateTime(from))
-            .else(sql.ref("join"))
+            .else(eb.ref("join"))
             .end()
             .as("join"),
         )
