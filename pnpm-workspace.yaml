@@ -6,6 +6,9 @@ allowBuilds:
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: false
 
+overrides:
+  rolldown: 1.5.0
+
 packages:
   - viewer
   - tracker
