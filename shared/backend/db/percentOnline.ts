@@ -41,6 +41,7 @@ export async function getPercentOnline(
         new SQLZonedDateTime(to),
       ),
     )
+    .where("category", "in", ["all", ...Object.keys(config.categories)])
     .groupBy("category")
     .orderBy("percentage", "desc")
     .execute();
