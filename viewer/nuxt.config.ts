@@ -34,7 +34,7 @@ export default defineNuxtConfig({
     },
   },
   fonts: {
-    provider: "fontsource",
+    provider: "npm",
   },
 
   nitro: {

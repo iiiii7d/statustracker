@@ -17,6 +17,7 @@
     "gen-licenses": "pnpm licenses ls --long -P > public/licenses.txt"
   },
   "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
     "@iconify-json/lucide": "1.2.165",
     "@iconify-json/simple-icons": "1.2.106",
     "@internationalized/date": "3.12.4",
