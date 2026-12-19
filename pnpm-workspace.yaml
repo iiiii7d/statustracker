@@ -9,6 +9,7 @@ minimumReleaseAgeStrict: false
 overrides:
   rolldown: 1.5.0
   tslib: 2.9.1
+  nitropack: '-'
 
 packages:
   - viewer
