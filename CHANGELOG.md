@@ -89,6 +89,16 @@ Rewrite of Statustracker
   - optional periods for which a user is in a category (for future recalculation feature)
   - HTTP webhoooks, and Discord webhooks without `discord.js`
 
+## v3.1.43 (20261218)
+
+- upgrade dependencies
+  - upgrade node to 26.15.1
+
+## v3.1.42 (20261204)
+
+- upgrade dependencies
+  - bump `cross-spawn`
+
 ## v3.1.41 (20261203)
 
 - upgrade dependencies
