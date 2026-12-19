@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.0.0-beta.16 (20261220)
+
+- set workdir of viewer Dockerfile to `/app/server` to fix missing node file
+
 ## v4.0.0-beta.15 (20261220)
 
 - fix and finalise the script to recalculate player counts
