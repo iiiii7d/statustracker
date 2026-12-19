@@ -33,6 +33,5 @@ COPY --from=build /app/viewer/.output/ ./
 RUN useradd -u 1001 runner
 USER 1001
 
-WORKDIR /app/server
 EXPOSE 3000
-CMD ["node", "./index.mjs"]
+CMD ["node", "./server/index.mjs"]
