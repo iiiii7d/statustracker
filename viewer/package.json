@@ -33,7 +33,7 @@
     "nuxt": "4.7.1",
     "nuxt-time-zone": "0.1.0",
     "pg": "8.23.1",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "shared": "workspace:../shared",
     "skia-canvas": "4.0.2",
     "tailwindcss": "4.3.5",
