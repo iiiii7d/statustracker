@@ -14,7 +14,7 @@
     "lint:fix": "eslint --fix ${@:-.}",
     "format": "prettier --write ${@:-.}",
     "format:check": "prettier --check ${@:-.}",
-    "gen-licenses": "pnpm licenses ls --long -P > server/public/licenses.txt"
+    "gen-licenses": "pnpm licenses ls --long -P > public/licenses.txt"
   },
   "dependencies": {
     "@fontsource/nunito": "5.3.1",
