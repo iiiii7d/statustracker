@@ -8,7 +8,7 @@ name: Docker
 on:
   workflow_dispatch:
   push:
-    branches: ["master", "dev", "v4"]
+    branches: ["master", "dev"]
     tags: ["**"]
   pull_request:
 
