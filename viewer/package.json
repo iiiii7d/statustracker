@@ -1,10 +1,10 @@
 {
   "name": "statustracker4-viewer",
-  "version": "4.0.0-beta.16",
+  "version": "4.0.0-beta.17",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build && cp .output/server/.*.node .output/server/_libs",
+    "build": "nuxt build && mv .output/server/.*.node .output/server/_libs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

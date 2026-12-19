@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.0-beta.17 (20261220)
+
+- revert the previous change
+- just move the node file into the correct folder for now
+
 ## v4.0.0-beta.16 (20261220)
 
 - set workdir of viewer Dockerfile to `/app/server` to fix missing node file
