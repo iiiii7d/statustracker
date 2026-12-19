@@ -1,9 +1,16 @@
 allowBuilds:
-  '@parcel/watcher': true
-  esbuild: true
-  puppeteer: true
   unrs-resolver: true
+  vue-demi: true
+
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: false
+
 overrides:
-  glob: 15.0.5
+  rolldown: 1.5.1
+  tslib: 2.9.1
+  nitropack: '-'
+
+packages:
+  - viewer
+  - tracker
+  - shared

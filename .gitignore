@@ -300,5 +300,5 @@ node_modules
 
 ### Other
 .idea
-public/licenses.txt
-config.json
+viewer/public/licenses.txt
+

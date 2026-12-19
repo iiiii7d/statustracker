@@ -4,22 +4,28 @@ import "package://github.com/iiiii7d/hk/releases/download/v2026.12.18+2.17.0/hk@
 import "package://github.com/iiiii7d/hk/releases/download/v2026.12.18+2.17.0/hk@2026.12.18+2.17.0#/Misc.pkl"
 
 local init = new Step {
-    check = "pnpm ci"
+    check = "pnpm i --frozen-lockfile"
     exclusive = true
 }
 
 local formatters = new Mapping<String, Step> {
-    ["prettier"] = Pnpm.format
+    ["prettier"] = (Pnpm.format) {
+        workspace_indicator = "pnpm-workspace.yaml"
+    }
 }
 local linters = new Mapping<String, Step> {
-    ["eslint"] = Pnpm.lint
+    ["eslint"] = (Pnpm.lint) {
+        workspace_indicator = "pnpm-workspace.yaml"
+    }
     ...Misc.zizmor.steps
     ["actionlint"] = Misc.actionlint
     ...Misc.poutine.steps
     ...Misc.hadolint.steps
 }
 local type_checkers = new Mapping<String, Step> {
-    ["tsc"] = Pnpm.type_check
+    ["tsc"] = (Pnpm.type_check) {
+        workspace_indicator = "pnpm-workspace.yaml"
+    }
 }
 
 steps = new Mapping<String, Step | Group> {

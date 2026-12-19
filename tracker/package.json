@@ -1,0 +1,31 @@
+{
+  "name": "statustracker4-tracker",
+  "version": "4.0.0-beta.15",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rolldown -c",
+    "dev": "node src/tracker.ts",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint ${@:-.}",
+    "lint:fix": "eslint --fix ${@:-.}",
+    "format": "prettier --write ${@:-.}",
+    "format:check": "prettier --check ${@:-.}"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "@tsconfig/strictest": "2.0.9",
+    "consola": "3.4.2",
+    "echarts": "6.1.0",
+    "json5": "2.2.3",
+    "kysely": "0.29.9",
+    "node-cron": "4.6.0",
+    "pg": "8.23.1",
+    "rolldown": "1.5.1",
+    "shared": "workspace:../shared",
+    "skia-canvas": "4.0.2",
+    "vite-plugin-native-modules": "2.4.3",
+    "zod": "4.6.7"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

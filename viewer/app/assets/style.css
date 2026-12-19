@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+:root {
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "Nunito", system-ui, sans-serif;
+}
+
+button:hover {
+  cursor: pointer;
+}

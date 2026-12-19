@@ -66,6 +66,9 @@ jobs:
       id-token: write
       attestations: write
     needs: changelog
+    strategy:
+      matrix:
+        component: [viewer, tracker]
 
     steps:
       - name: Checkout repository
@@ -78,6 +81,9 @@ jobs:
       - name: Install cosign
         if: github.ref_type == 'tag' || github.ref_name == 'master'
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       # Set up BuildKit Docker container builder to be able to build
       # multi-platform images and export cache
@@ -101,6 +107,11 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
+          flavor: |
+            suffix=-${{ matrix.component }},onlatest=true
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       # Build and push Docker image with Buildx (don't push on PR)
@@ -110,6 +121,8 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
+          file: ${{ matrix.component }}.Dockerfile
           push: ${{ github.ref_type == 'tag' || github.ref_name == 'master' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -118,7 +131,7 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: true
           sbom: true
-          outputs: type=oci,compression=zstd,compression-level=22,force-compression=true,dest=statustracker-${{ github.ref_name }}.tar.zst
+          outputs: type=oci,compression=zstd,compression-level=22,force-compression=true,dest=statustracker-${{ github.ref_name }}-${{ matrix.component }}.tar.zst
 
       # Sign the resulting Docker image digest except on PRs.
       # This will only write to the public Rekor transparency log when the Docker
@@ -138,13 +151,13 @@ jobs:
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         if: github.ref_type == 'tag'
         with:
-          subject-path: statustracker-${{ github.ref_name }}.tar.zst
+          subject-path: statustracker-${{ github.ref_name }}-${{ matrix.component }}.tar.zst
 
       - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6  # zizmor: ignore[superfluous-actions]
         if: github.ref_type == 'tag'
         with:
           body: ${{ needs.changelog.outputs.changelog }}
-          files: statustracker-${{ github.ref_name }}.tar.zst
+          files: statustracker-${{ github.ref_name }}-${{ matrix.component }}.tar.zst
 
   delete-github-release:
     name: Delete failed release

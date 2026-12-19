@@ -1,5 +1,3 @@
-// @ts-check
-
 import globals from "globals";
 import pluginJs from "@eslint/js";
 // import pluginVue from "eslint-plugin-vue";
@@ -7,7 +5,7 @@ import prettierConfig from "eslint-config-prettier";
 import tseslint from "typescript-eslint";
 import vueParser from "vue-eslint-parser";
 import gitignore from "eslint-config-flat-gitignore";
-import withNuxt from "./.nuxt/eslint.config.mjs";
+import withNuxt from "./viewer/.nuxt/eslint.config.mjs";
 
 export default withNuxt(
   gitignore(),
@@ -23,6 +21,7 @@ export default withNuxt(
       parser: vueParser,
       parserOptions: {
         parser: tseslint.parser,
+        projectService: true,
       },
     },
     rules: {

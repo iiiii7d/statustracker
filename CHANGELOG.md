@@ -1,5 +1,103 @@
 # Changelog
 
+## v4.0.0-beta.15 (20261220)
+
+- fix and finalise the script to recalculate player counts
+- fix old categories showing up in percentOnline
+- ensure one consistent `rolldown` and `tslib` versioh
+- download nunito as npm package
+- use nitro v3
+- add aria label to progress bar
+
+## v4.0.0-beta.14 (20261218)
+
+- upgrade dependencies
+  - upgrade node to 26.15.1
+
+## v4.0.0-beta.13 (20261215)
+
+- upgrade dependencies
+- fix hydration errors for timezone difference between server and client
+- first draft for player count recalculation
+
+## v4.0.0-beta.12 (20261213)
+
+- actually fix hydration errors
+  - make user locale known to server
+- proper wrapping of links in info card
+- factor zod schema objects into shared file
+- migrate stores to pinia
+
+## v4.0.0-beta.11 (20261212)
+
+- upgrade dependencies
+- fix hydration errors
+- range duration formatting for webhook messages
+- decrease font size of % online chart
+
+## v4.0.0-beta.10 (20261211)
+
+- upgrade dependencies
+- use a `ToggleGroup` for rolling averages card
+- rework styling around presets in date card
+- update links
+
+## v4.0.0-beta.9 (20261204)
+
+- upgrade dependencies
+  - upgrade `cross-spawn`
+
+## v4.0.0-beta.8 (20261130)
+
+- fix additional white bar in % online chart
+- fix off-centre loading progress bar
+
+## v4.0.0-beta.7 (20261129)
+
+- no longer bundle nunito fonts in tracker
+- install `fontconfig-config` in docker image
+
+## v4.0.0-beta.6 (20261128)
+
+- bundle nunito fonts in tracker
+- change nuxt compat version to 5
+
+## v4.0.0-beta.5 (20261127)
+
+- change `canvas` to `skia-canvas`
+  - simplify `tracker` bundling
+
+## v4.0.0-beta.4 (20261120)
+
+- fix the previous release
+
+## v4.0.0-beta.3 (20261120)
+
+- fix migration for categories with null values
+
+## v4.0.0-beta.2 (20261120)
+
+- remove extra `cat_` in migration
+
+## v4.0.0-beta.1 (20261120)
+
+- allow UUIDs without hyphens
+
+## v4.0.0-beta.0 (20261119)
+
+Rewrite of Statustracker
+
+- added most things from v3
+- now split into two separate services: tracker (webhooks + count updates), viewer (web server and client)
+- chart rendering no longer requires `puppeteer`
+- new UI with `@nuxt/ui`
+  - % online statistics is now a chart instead of just text
+- config changes
+  - JSON5 support
+  - new config option `serverPauseGracePeriodMinutes`
+  - optional periods for which a user is in a category (for future recalculation feature)
+  - HTTP webhoooks, and Discord webhooks without `discord.js`
+
 ## v3.1.43 (20261218)
 
 - upgrade dependencies
