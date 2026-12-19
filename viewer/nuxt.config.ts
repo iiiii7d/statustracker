@@ -1,4 +1,5 @@
 import pkg from "./package.json" with { type: "json" };
+import nativeFilePlugin from "vite-plugin-native-modules";
 
 let nuxtEslintExists = true;
 try {
@@ -39,7 +40,9 @@ export default defineNuxtConfig({
 
   nitro: {
     compressPublicAssets: true,
+    buildPlugins: [nativeFilePlugin()],
   },
+  nitroLegacy: false,
 
   runtimeConfig: {
     public: {
@@ -62,7 +65,6 @@ export default defineNuxtConfig({
       },
     },
   },
-
   components: ["~/components"],
   modules: [
     "@nuxt/ui",
