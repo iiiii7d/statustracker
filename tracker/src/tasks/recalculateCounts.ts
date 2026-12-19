@@ -4,7 +4,12 @@ import db, {
   SQLZonedDateTime,
   type Database,
 } from "shared/backend/db/index.ts";
-import { sql, type Transaction, type UpdateResult } from "kysely";
+import {
+  type InsertResult,
+  type SimplifyResult,
+  sql,
+  type Transaction,
+} from "kysely";
 import { now } from "shared/index.ts";
 import logger from "shared/logger.ts";
 
@@ -37,49 +42,69 @@ function getBatches(
   return batches;
 }
 
-// eslint-disable-next-line max-params
+// eslint-disable-next-line max-params,max-lines-per-function
 function getQuery(
   trx: Transaction<Database>,
   from: dt.ZonedDateTime | null,
   to: dt.ZonedDateTime | null,
   category?: { name: string; uuids: string[] },
-): Promise<UpdateResult[]> {
-  let query = trx.updateTable("counts").set((eb) => {
-    let subQuery = eb
-      .selectFrom("players")
-      .select((eb2) => eb2.fn.count<number>("uuid").distinct().as("count"))
-      .where((eb2) =>
-        eb2.between(
-          "counts.timestamp",
-          sql.ref<dt.ZonedDateTime>("players.from"),
-          sql<dt.ZonedDateTime>`players.to - INTERVAL '1 min'`,
+): Promise<SimplifyResult<InsertResult>[]> {
+  const timestampsCte = trx.with("timestamps", (qc) => {
+    let cteQuery = qc
+      .selectFrom("counts")
+      .select("timestamp")
+      .where("category", "=", "all");
+
+    if (from !== null && to !== null) {
+      cteQuery = cteQuery.where((eb) =>
+        eb.between(
+          "timestamp",
+          new SQLZonedDateTime(from),
+          new SQLZonedDateTime(to),
         ),
       );
-    if (category !== undefined) {
-      subQuery = subQuery.where("uuid", "in", category.uuids);
-    }
-    return {
-      value: subQuery,
-    };
-  });
-  if (from !== null && to !== null) {
-    query = query.where((eb) =>
-      eb.between(
+    } else if (from !== null) {
+      cteQuery = cteQuery.where("timestamp", ">=", new SQLZonedDateTime(from));
+    } else if (to !== null) {
+      cteQuery = cteQuery.where(
         "timestamp",
-        new SQLZonedDateTime(from),
-        new SQLZonedDateTime(to),
-      ),
+        "<",
+        new SQLZonedDateTime(to!.subtract({ minutes: 1 })),
+      );
+    }
+
+    return cteQuery;
+  });
+  const newCountsCte = timestampsCte.with("newCounts", (qc) =>
+    qc
+      .selectFrom("timestamps")
+      .select((eb) => eb.ref("timestamps.timestamp").as("timestamp"))
+      .select(sql.lit(category?.name ?? "all").as("category"))
+      .select((eb) => {
+        let subQuery = eb
+          .selectFrom("players")
+          .select((eb2) => eb2.fn.count<number>("uuid").distinct().as("value"))
+          .where((eb2) =>
+            eb2.between(
+              "timestamps.timestamp",
+              eb2.ref("players.join"),
+              sql<dt.ZonedDateTime>`players.leave - INTERVAL '1 min'`,
+            ),
+          );
+        if (category !== undefined) {
+          subQuery = subQuery.where("uuid", "in", category.uuids);
+        }
+        return subQuery.as("value");
+      }),
+  );
+  const query = newCountsCte
+    .insertInto("counts")
+    .expression((eb) => eb.selectFrom("newCounts").selectAll())
+    .onConflict((oc) =>
+      oc
+        .columns(["timestamp", "category"])
+        .doUpdateSet((eb) => ({ value: eb.ref("excluded.value") })),
     );
-  } else if (from !== null) {
-    query = query.where("timestamp", ">=", new SQLZonedDateTime(from));
-  } else if (to !== null) {
-    query = query.where(
-      "timestamp",
-      "<",
-      new SQLZonedDateTime(to!.subtract({ minutes: 1 })),
-    );
-  }
-  query = query.where("category", "=", category?.name ?? "all");
   return query.execute();
 }
 
@@ -124,10 +149,11 @@ export async function recalculateCounts() {
 }
 
 if (import.meta.main) {
-  logger.warn("NOT TESTED! RUN AT YOUR OWN RISK");
-  logger.warn("This script will start in 10 seconds...");
-  await new Promise((res) => {
-    setTimeout(res, 10000);
-  });
+  // logger.warn("NOT TESTED! RUN AT YOUR OWN RISK");
+  // logger.warn("This script will start in 10 seconds...");
+  // await new Promise((res) => {
+  //   setTimeout(res, 10000);
+  // });
+
   await recalculateCounts();
 }
