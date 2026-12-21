@@ -18,8 +18,8 @@
   },
   "dependencies": {
     "@fontsource/nunito": "5.3.1",
-    "@iconify-json/lucide": "1.2.165",
-    "@iconify-json/simple-icons": "1.2.106",
+    "@iconify-json/lucide": "1.2.167",
+    "@iconify-json/simple-icons": "1.2.107",
     "@internationalized/date": "3.12.4",
     "@nuxt/ui": "4.13.3",
     "@pinia/nuxt": "1.0.4",
