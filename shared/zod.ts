@@ -39,4 +39,6 @@ export const ChartDimensions = z
   )
   .default([1920, 1080]);
 
-export const UUID = z.union([z.uuid(), z.string().regex(/^[0-9a-f]{32}$/u)]);
+export const UUID = z
+  .union([z.uuid(), z.string().regex(/^[0-9a-f]{32}$/u)])
+  .transform((u) => u.replaceAll("-", ""));
