@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.0.0-beta.18 (20261222)
+
+- one transaction per batch for player count recalculation
+- upgrade dependencies
+
 ## v4.0.0-beta.17 (20261220)
 
 - revert the previous change
@@ -13,7 +18,7 @@
 
 - fix and finalise the script to recalculate player counts
 - fix old categories showing up in percentOnline
-- ensure one consistent `rolldown` and `tslib` versioh
+- ensure one consistent `rolldown` and `tslib` version
 - download nunito as npm package
 - use nitro v3
 - add aria label to progress bar
