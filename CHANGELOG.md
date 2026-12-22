@@ -1,5 +1,9 @@
 # Changelog
 
+## v4.0.0-beta.19 (20261222)
+
+- standardise uuid
+
 ## v4.0.0-beta.18 (20261222)
 
 - one transaction per batch for player count recalculation
