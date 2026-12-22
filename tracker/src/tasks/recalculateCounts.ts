@@ -111,27 +111,29 @@ function getQuery(
 export async function recalculateCounts() {
   const importantDates = getImportantDates();
   logger.success("Retrieved important dates");
-  logger.debug(importantDates);
+  logger.debug(importantDates.map((d) => d.toAbsoluteString()));
 
   const batches = getBatches(importantDates);
   logger.success("Calculated batches");
-  logger.debug(batches);
+  logger.debug(
+    batches.map(([d1, d2]) => [d1?.toAbsoluteString(), d2?.toAbsoluteString()]),
+  );
 
-  await db.transaction().execute(async (trx) => {
-    await Promise.all(
-      batches.flatMap(([from, to]) => {
-        // eslint-disable-next-line init-declarations
-        let categories;
-        if (from === null) {
-          if (to === null) {
-            categories = config.categoriesAsOf(now());
-          } else {
-            categories = config.categoriesAsOf(to.subtract({ minutes: 1 }));
-          }
+  await Promise.all(
+    batches.map(async ([from, to]) => {
+      // eslint-disable-next-line init-declarations
+      let categories;
+      if (from === null) {
+        if (to === null) {
+          categories = config.categoriesAsOf(now());
         } else {
-          categories = config.categoriesAsOf(from);
+          categories = config.categoriesAsOf(to.subtract({ minutes: 1 }));
         }
+      } else {
+        categories = config.categoriesAsOf(from);
+      }
 
+      await db.transaction().execute((trx) => {
         const out = [getQuery(trx, from, to)];
         out.push(
           ...Object.entries(categories).map(([name, { uuids }]) =>
@@ -140,12 +142,12 @@ export async function recalculateCounts() {
         );
 
         logger.success(`Constructed queries for batch: ${from} -> ${to}`);
-        return out;
-      }),
-    );
-    logger.info("Constructed all queries, executing transaction...");
-  });
-  logger.success("Executed transaction");
+        return Promise.all(out);
+      });
+      logger.success(`Executed queries for batch: ${from} -> ${to}`);
+    }),
+  );
+  logger.success("Done");
 }
 
 if (import.meta.main) {
