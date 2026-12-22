@@ -1,6 +1,6 @@
 {
   "name": "statustracker4-tracker",
-  "version": "4.0.0-beta.17",
+  "version": "4.0.0-beta.18",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,7 +18,7 @@
     "consola": "3.4.2",
     "echarts": "6.1.0",
     "json5": "2.2.3",
-    "kysely": "0.29.9",
+    "kysely": "0.29.10",
     "node-cron": "4.6.0",
     "pg": "8.23.1",
     "rolldown": "1.5.1",
@@ -27,5 +27,5 @@
     "vite-plugin-native-modules": "2.4.3",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }
