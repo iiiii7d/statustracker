@@ -1,24 +1,41 @@
 # Changelog
 
-## v4.0.0-beta.19 (20261222)
+## v4.0.0 (20261224)
+
+Rewrite of Statustracker
+
+- now split into two separate services: tracker (webhooks + count updates), viewer (web server and client)
+- chart rendering no longer requires `puppeteer`, instead using Apache ECharts and SSR
+- new UI with `@nuxt/ui`
+  - % online statistics is now a chart instead of just text
+  - fix hydration issues, hopefully
+- config changes
+  - JSON5 support
+  - new config option `serverPauseGracePeriodMinutes`
+  - optional periods for which a user is in a category
+  - HTTP webhoooks, and Discord webhooks without `discord.js`
+- recalculation script in tracker
+
+### v4.0.0-beta.19 (20261222)
 
 - standardise uuid
 
-## v4.0.0-beta.18 (20261222)
+### v4.0.0-beta.18 (20261222)
 
+- actually revert changes in beta 16
 - one transaction per batch for player count recalculation
 - upgrade dependencies
 
-## v4.0.0-beta.17 (20261220)
+### v4.0.0-beta.17 (20261220)
 
-- revert the previous change
+- ~~revert the previous change~~
 - just move the node file into the correct folder for now
 
-## v4.0.0-beta.16 (20261220)
+### v4.0.0-beta.16 (20261220)
 
 - set workdir of viewer Dockerfile to `/app/server` to fix missing node file
 
-## v4.0.0-beta.15 (20261220)
+### v4.0.0-beta.15 (20261220)
 
 - fix and finalise the script to recalculate player counts
 - fix old categories showing up in percentOnline
@@ -27,18 +44,18 @@
 - use nitro v3
 - add aria label to progress bar
 
-## v4.0.0-beta.14 (20261218)
+### v4.0.0-beta.14 (20261218)
 
 - upgrade dependencies
   - upgrade node to 26.15.1
 
-## v4.0.0-beta.13 (20261215)
+### v4.0.0-beta.13 (20261215)
 
 - upgrade dependencies
 - fix hydration errors for timezone difference between server and client
 - first draft for player count recalculation
 
-## v4.0.0-beta.12 (20261213)
+### v4.0.0-beta.12 (20261213)
 
 - actually fix hydration errors
   - make user locale known to server
@@ -46,62 +63,62 @@
 - factor zod schema objects into shared file
 - migrate stores to pinia
 
-## v4.0.0-beta.11 (20261212)
+### v4.0.0-beta.11 (20261212)
 
 - upgrade dependencies
 - fix hydration errors
 - range duration formatting for webhook messages
 - decrease font size of % online chart
 
-## v4.0.0-beta.10 (20261211)
+### v4.0.0-beta.10 (20261211)
 
 - upgrade dependencies
 - use a `ToggleGroup` for rolling averages card
 - rework styling around presets in date card
 - update links
 
-## v4.0.0-beta.9 (20261204)
+### v4.0.0-beta.9 (20261204)
 
 - upgrade dependencies
   - upgrade `cross-spawn`
 
-## v4.0.0-beta.8 (20261130)
+### v4.0.0-beta.8 (20261130)
 
 - fix additional white bar in % online chart
 - fix off-centre loading progress bar
 
-## v4.0.0-beta.7 (20261129)
+### v4.0.0-beta.7 (20261129)
 
 - no longer bundle nunito fonts in tracker
 - install `fontconfig-config` in docker image
 
-## v4.0.0-beta.6 (20261128)
+### v4.0.0-beta.6 (20261128)
 
 - bundle nunito fonts in tracker
 - change nuxt compat version to 5
 
-## v4.0.0-beta.5 (20261127)
+### v4.0.0-beta.5 (20261127)
 
 - change `canvas` to `skia-canvas`
   - simplify `tracker` bundling
 
-## v4.0.0-beta.4 (20261120)
+### v4.0.0-beta.4 (20261120)
 
 - fix the previous release
 
-## v4.0.0-beta.3 (20261120)
+### v4.0.0-beta.3 (20261120)
 
 - fix migration for categories with null values
 
-## v4.0.0-beta.2 (20261120)
+### v4.0.0-beta.2 (20261120)
 
 - remove extra `cat_` in migration
 
-## v4.0.0-beta.1 (20261120)
+### v4.0.0-beta.1 (20261120)
 
 - allow UUIDs without hyphens
 
-## v4.0.0-beta.0 (20261119)
+### v4.0.0-beta.0 (20261119)
 
 Rewrite of Statustracker
 
