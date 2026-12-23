@@ -26,6 +26,14 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "en",
       },
+      meta: [
+        {
+          name: "description",
+          content: "Track players on a Minecraft server through their Dynmap",
+        },
+        { name: "theme-color", content: "dark" },
+        { name: "color-scheme", content: "dark" },
+      ],
     },
   },
   css: ["~/assets/style.css"],
