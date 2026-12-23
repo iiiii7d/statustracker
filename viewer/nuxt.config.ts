@@ -10,7 +10,7 @@ try {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: "2026-12-01",
+  compatibilityDate: "2027-01-01",
   future: { compatibilityVersion: 5 },
   devtools: {
     enabled: true,
