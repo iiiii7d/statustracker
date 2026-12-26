@@ -351,8 +351,8 @@ importers:
         specifier: 4.7.1
         version: 4.7.1(8719d1b31dd75cb471fc9fcb6577ff26)
       nuxt-time-zone:
-        specifier: 0.1.0
-        version: 0.1.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(nuxt@4.7.1(8719d1b31dd75cb471fc9fcb6577ff26))(rolldown@1.5.1)(unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.4))
+        specifier: 0.1.1
+        version: 0.1.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(nuxt@4.7.1(8719d1b31dd75cb471fc9fcb6577ff26))(rolldown@1.5.1)(unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.4))
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -3279,8 +3279,8 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  nuxt-time-zone@0.1.0:
-    resolution: {integrity: sha512-fTHUBcwzFyShe81zHayniEorItC24CtRRkP1RyOlba7TAPUX9llu1CwHs9o/nctDoXV2PBW8vQUb+p7H1eHmUg==}
+  nuxt-time-zone@0.1.1:
+    resolution: {integrity: sha512-dPZLeqqakwPNqZsGLle3r5wKxnw1ySGSu9Ph4MnY4eqDc73OxMLf+qK/oMuGhXZXEHg+Iv5G0ky408FNuacHoQ==}
     peerDependencies:
       nuxt: '>=4.6.0'
 
@@ -7691,7 +7691,7 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt-time-zone@0.1.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(nuxt@4.7.1(8719d1b31dd75cb471fc9fcb6577ff26))(rolldown@1.5.1)(unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.4)):
+  nuxt-time-zone@0.1.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(nuxt@4.7.1(8719d1b31dd75cb471fc9fcb6577ff26))(rolldown@1.5.1)(unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.4)):
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(jiti@2.7.0)(magic-string@1.5.1)(mlly@1.8.2)(rolldown@1.5.1)(unplugin@3.8.0(rolldown@1.5.1)(vite@8.4.4))
       nuxt: 4.7.1(8719d1b31dd75cb471fc9fcb6577ff26)
