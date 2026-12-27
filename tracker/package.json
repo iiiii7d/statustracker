@@ -20,7 +20,7 @@
     "json5": "2.2.3",
     "kysely": "0.29.10",
     "lru-cache": "11.6.6",
-    "node-cron": "4.6.0",
+    "node-cron": "4.6.2",
     "pg": "8.23.1",
     "rolldown": "1.6.0",
     "shared": "workspace:../shared",
