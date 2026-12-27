@@ -5,8 +5,8 @@ import { hhmm, now } from "../index.ts";
 function formatHours(h: number): string {
   if (h === 0) return "Raw";
   if (h < 24) return `${h}h`;
-  const days = Math.round(h % 24);
-  const remHours = Math.round(h - 24 * days);
+  const days = Math.round(h / 24);
+  const remHours = Math.round(h % 24);
   if (remHours === 0) return `${days}d`;
   return `${days}d ${remHours}h`;
 }
