@@ -35,7 +35,7 @@ export const MovingAverages = z
 export const ChartDimensions = z
   .preprocess(
     (a) => (typeof a === "string" ? a.split(",").map((b) => parseInt(b)) : a),
-    z.tuple([z.number().gt(0), z.number().gt(0)]),
+    z.tuple([z.number().gt(0).lte(4096), z.number().gt(0).lte(4096)]),
   )
   .default([1920, 1080]);
 
