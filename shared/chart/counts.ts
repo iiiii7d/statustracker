@@ -17,15 +17,11 @@ export function getSeries(
   counts: Map<number, CountsAPI>,
   categories: CategoriesAPI,
 ): echarts.LineSeriesOption[] {
-  return (
-    Array.from(counts.entries())
-      .sort(([a], [b]) => b - a)
-      // .filter(([ma]) => ma !== 0 || shownMovingAverages[0])
-      .flatMap(([ma, m], i) =>
-        [
-          ["all", { colour: "#fff" }] as const,
-          ...Object.entries(categories),
-        ].map(([cat, { colour }]) => ({
+  return Array.from(counts.entries())
+    .sort(([a], [b]) => b - a)
+    .flatMap(([ma, m], i) =>
+      [["all", { colour: "#fff" }] as const, ...Object.entries(categories)].map(
+        ([cat, { colour }]) => ({
           id: `${cat}:${ma}`,
           name: `${cat}${ma === 0 ? "" : ` (Rolling average ${formatHours(ma)})`}`,
           type: "line",
@@ -39,9 +35,9 @@ export function getSeries(
           lineStyle: {
             width: 3,
           },
-        })),
-      )
-  );
+        }),
+      ),
+    );
 }
 
 export type PlayTimesChartData = [

@@ -76,7 +76,7 @@ export async function migrateDB() {
 
   results?.forEach((it) => {
     if (it.status === "Success") {
-      logger.success(`Migration "${it.migrationName}" sucessful`);
+      logger.success(`Migration "${it.migrationName}" successful`);
     } else if (it.status === "Error") {
       logger.error(`Migration "${it.migrationName} failed"`);
     }

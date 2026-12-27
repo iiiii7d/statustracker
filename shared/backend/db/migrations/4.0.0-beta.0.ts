@@ -83,11 +83,11 @@ export default {
 
   async down(db: Kysely<Database>): Promise<void> {
     await db.schema
-      .createTable("counts_bak")
+      .createTable("counts_v3")
       .as(db.selectFrom("counts").selectAll())
       .execute();
     await db.schema
-      .createTable("players_bak")
+      .createTable("players_v3")
       .as(db.selectFrom("players").selectAll())
       .execute();
     await db.schema.dropTable("counts").ifExists().execute();
