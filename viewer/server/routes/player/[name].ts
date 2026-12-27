@@ -11,7 +11,7 @@ import {
   getRouterParam,
   createError,
 } from "nuxt/server";
-import { Datetime, refineFromTo } from "shared/zod.ts";
+import { Datetime, PlayerUsername, refineFromTo } from "shared/zod.ts";
 
 const schema = z
   .object({
@@ -23,7 +23,7 @@ const schema = z
 // eslint-disable-next-line max-lines-per-function
 export default defineHandler(async (event): Promise<PlayerAPIJson> => {
   logger.verbose(`Processing ${event.url.pathname}`);
-  const player = getRouterParam(event, "name")!;
+  const player = PlayerUsername.parse(getRouterParam(event, "name")!);
 
   const { from, to } = await getValidatedQuery(event, (body) =>
     schema.parse(body),

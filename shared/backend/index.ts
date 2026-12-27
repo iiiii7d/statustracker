@@ -2,15 +2,20 @@ import { sql } from "kysely";
 import type * as dt from "@internationalized/date";
 import logger from "../logger.ts";
 import config from "./config.ts";
+import { PlayerUsername } from "../zod.ts";
+import { LRUCache } from "lru-cache";
 
 export const currentTimestamp = sql<dt.ZonedDateTime>`date_trunc('minute', now())`;
 export const previousTimestamp = sql<dt.ZonedDateTime>`date_trunc('minute', now() - INTERVAL '1 minute')`;
 
-const cache = new Map<string, string | null>();
+const cache = new LRUCache<string, string>({ max: 100 });
 
-export async function nameToUUID(name: string): Promise<string | null> {
+export async function nameToUUID(
+  nameUnchecked: string,
+): Promise<string | null> {
+  const name = PlayerUsername.parse(nameUnchecked);
   const c = cache.get(name);
-  if (c !== undefined) return c;
+  if (c !== undefined) return c || null;
 
   const res = await fetch(
     `https://api.minecraftservices.com/minecraft/profile/lookup/name/${name}`,
@@ -20,7 +25,7 @@ export async function nameToUUID(name: string): Promise<string | null> {
       `${config.dynmapLink} returned ${res.status}:\n${await res.text()}`,
     );
   const uuid = res.status === 404 ? null : (await res.json()).id;
-  cache.set(name, uuid);
+  cache.set(name, uuid ?? "");
   logger.verbose(`Found that \`${name}\` has UUID \`${uuid}\``);
   return uuid;
 }

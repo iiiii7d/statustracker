@@ -42,3 +42,5 @@ export const ChartDimensions = z
 export const UUID = z
   .union([z.uuid(), z.string().regex(/^[0-9a-f]{32}$/u)])
   .transform((u) => u.replaceAll("-", ""));
+
+export const PlayerUsername = z.string().regex(/^[A-Za-z0-9_]{3,16}$/u);
