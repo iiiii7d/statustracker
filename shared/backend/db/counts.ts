@@ -57,7 +57,7 @@ export async function getCounts(
     .selectFrom("aggregation")
     .select(["timestamp", "values"])
     .where(
-      sql<boolean>`"count" <= ${config.countsApproxMaxLength} OR MOD(row_n, ("count"/${config.countsApproxMaxLength})) = 0`,
+      sql<boolean>`MOD(row_n, GREATEST(1, "count"/${config.countsApproxMaxLength})) = 0`,
     )
     .orderBy("timestamp", "asc")
     .execute();

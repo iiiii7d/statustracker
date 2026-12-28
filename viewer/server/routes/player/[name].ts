@@ -41,17 +41,12 @@ export default defineHandler(async (event): Promise<PlayerAPIJson> => {
     .selectFrom("players")
     .select(["join", "leave"])
     .where((eb) =>
-      eb.or([
-        eb.between(
-          "join",
-          new SQLZonedDateTime(from),
-          new SQLZonedDateTime(to),
-        ),
-        eb.between(
-          "leave",
-          new SQLZonedDateTime(from),
-          new SQLZonedDateTime(to),
-        ),
+      eb.and([
+        eb("join", "<", new SQLZonedDateTime(to)),
+        eb.or([
+          eb("leave", "is", null),
+          eb("leave", ">=", new SQLZonedDateTime(from)),
+        ]),
       ]),
     )
     .where("uuid", "=", uuid)
@@ -102,7 +97,7 @@ export default defineHandler(async (event): Promise<PlayerAPIJson> => {
     )
     .selectFrom("ft")
     .select(
-      sql<number>`(EXTRACT(EPOCH FROM SUM(ft.leave - ft."join"))/60)::int`.as(
+      sql<number>`COALESCE(EXTRACT(EPOCH FROM SUM(ft.leave - ft."join"))/60, 0)::int`.as(
         "playDuration",
       ),
     )
