@@ -10,6 +10,7 @@ export const previousTimestamp = sql<dt.ZonedDateTime>`date_trunc('minute', now(
 
 const cache = new LRUCache<string, string>({ max: 100 });
 
+// eslint-disable-next-line max-statements
 export async function nameToUUID(
   nameUnchecked: string,
 ): Promise<string | null> {
@@ -24,8 +25,12 @@ export async function nameToUUID(
     throw Error(
       `${config.dynmapLink} returned ${res.status}:\n${await res.text()}`,
     );
-  const uuid = res.status === 404 ? null : (await res.json()).id;
+  const uuid = res.status === 404 ? null : ((await res.json()).id as string);
   cache.set(name, uuid ?? "");
-  logger.verbose(`Found that \`${name}\` has UUID \`${uuid}\``);
+  if (uuid === null) {
+    logger.verbose(`Found that \`${name}\` has unknown UUID`);
+  } else {
+    logger.verbose(`Found that \`${name}\` has UUID \`${uuid}\``);
+  }
   return uuid;
 }

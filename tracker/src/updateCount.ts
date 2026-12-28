@@ -21,8 +21,16 @@ async function currentPlayerList(): Promise<string[]> {
   };
   const playerNames = json.players.map((a) => a.account);
   const playerUuids = (
-    await Promise.all(playerNames.map((a) => nameToUUID(a)))
-  ).filter((a) => a !== null);
+    await Promise.allSettled(playerNames.map((a) => nameToUUID(a)))
+  )
+    .map((result) => {
+      if (result.status === "rejected") {
+        logger.error(`Unable to contact Mojang API: ${result.reason}`);
+        return null;
+      }
+      return result.value;
+    })
+    .filter((a) => a !== null);
   logger.success("Retrieval of current player list successful");
   return playerUuids;
 }
