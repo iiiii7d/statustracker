@@ -57,11 +57,10 @@ function getQuery(
 
     if (from !== null && to !== null) {
       cteQuery = cteQuery.where((eb) =>
-        eb.between(
-          "timestamp",
-          new SQLZonedDateTime(from),
-          new SQLZonedDateTime(to),
-        ),
+        eb.and([
+          eb("timestamp", ">=", new SQLZonedDateTime(from)),
+          eb("timestamp", "<", new SQLZonedDateTime(to)),
+        ]),
       );
     } else if (from !== null) {
       cteQuery = cteQuery.where("timestamp", ">=", new SQLZonedDateTime(from));
@@ -85,11 +84,13 @@ function getQuery(
           .selectFrom("players")
           .select((eb2) => eb2.fn.count<number>("uuid").distinct().as("value"))
           .where((eb2) =>
-            eb2.between(
-              "timestamps.timestamp",
-              eb2.ref("players.join"),
-              sql<dt.ZonedDateTime>`players.leave - INTERVAL '1 min'`,
-            ),
+            eb2.and([
+              eb2("timestamps.timestamp", ">=", eb2.ref("players.join")),
+              eb2.or([
+                eb2("players.leave", "is", null),
+                eb2("timestamps.timestamp", "<", eb2.ref("players.leave")),
+              ]),
+            ]),
           );
         if (category !== undefined) {
           subQuery = subQuery.where("uuid", "in", category.uuids);
