@@ -160,7 +160,7 @@ export default async function task(id: string) {
   } else {
     logger.error(
       `Webhook run \`${id}\` errored (status code ${response.status})`,
-      { body: await response.json() },
+      { body: await response.text() },
     );
   }
 }
