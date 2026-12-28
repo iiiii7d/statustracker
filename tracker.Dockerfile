@@ -1,4 +1,4 @@
-FROM jdxcode/mise:2026.12.11-debian@sha256:9ff8707494aa2a3d718488d7a61f6329a2d21d6aad9681d5a16b43ed719e190e AS build
+FROM jdxcode/mise:2026.12.18-debian@sha256:be3c27c4f603c8bba9a4ab09ab9d6d1ed98ec06133f20c53ced9de7d54ffca30 AS build
 WORKDIR /app
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 ENV NODE_ENV="production"
