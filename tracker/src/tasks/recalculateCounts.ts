@@ -65,11 +65,7 @@ function getQuery(
     } else if (from !== null) {
       cteQuery = cteQuery.where("timestamp", ">=", new SQLZonedDateTime(from));
     } else if (to !== null) {
-      cteQuery = cteQuery.where(
-        "timestamp",
-        "<",
-        new SQLZonedDateTime(to!.subtract({ minutes: 1 })),
-      );
+      cteQuery = cteQuery.where("timestamp", "<", new SQLZonedDateTime(to));
     }
 
     return cteQuery;
@@ -152,11 +148,5 @@ export async function recalculateCounts() {
 }
 
 if (import.meta.main) {
-  // logger.warn("NOT TESTED! RUN AT YOUR OWN RISK");
-  // logger.warn("This script will start in 10 seconds...");
-  // await new Promise((res) => {
-  //   setTimeout(res, 10000);
-  // });
-
   await recalculateCounts();
 }

@@ -4,11 +4,13 @@
 
 - add upper bound to chart dimensions (4096)
 - add upper bound to no. moving averages (5)
-- use lru-cache for name-to-uuid mapping
-- properly handle errors from name-to-uuid mapping
+- fix name-to-uuid mapping
+  - use lru-cache for name-to-uuid mapping
+  - properly handle errors from name-to-uuid mapping
+    - fix typo in errors in name-to-uuid mapping
 - fix formatHours
 - fix SQL
-  - fix rollback creating database with wrong name
+  - fix rollback creating unnecessary database
   - fix migration typo
   - fix all improper from-to timespan predicates
   - simplify downsampling of counts

@@ -18,6 +18,7 @@ const webhookScheduleCommon = {
     .number()
     .gte(0)
     .array()
+    .max(5)
     .refine((arr) => arr.length === new Set(arr).size)
     .default([0, 1]),
 };

@@ -1,7 +1,6 @@
 import { sql } from "kysely";
 import type * as dt from "@internationalized/date";
 import logger from "../logger.ts";
-import config from "./config.ts";
 import { PlayerUsername } from "../zod.ts";
 import { LRUCache } from "lru-cache";
 
@@ -22,9 +21,7 @@ export async function nameToUUID(
     `https://api.minecraftservices.com/minecraft/profile/lookup/name/${name}`,
   );
   if (res.status !== 200 && res.status !== 404)
-    throw Error(
-      `${config.dynmapLink} returned ${res.status}:\n${await res.text()}`,
-    );
+    throw Error(`Mojang API returned ${res.status}:\n${await res.text()}`);
   const uuid = res.status === 404 ? null : ((await res.json()).id as string);
   cache.set(name, uuid ?? "");
   if (uuid === null) {

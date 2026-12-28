@@ -81,17 +81,12 @@ export default defineHandler(async (event): Promise<PlayerAPIJson> => {
         )
         .where("uuid", "=", uuid)
         .where((eb) =>
-          eb.or([
-            eb.between(
-              "join",
-              new SQLZonedDateTime(from),
-              new SQLZonedDateTime(to),
-            ),
-            eb.between(
-              "leave",
-              new SQLZonedDateTime(from),
-              new SQLZonedDateTime(to),
-            ),
+          eb.and([
+            eb("join", "<", new SQLZonedDateTime(to)),
+            eb.or([
+              eb("leave", "is", null),
+              eb("leave", ">=", new SQLZonedDateTime(from)),
+            ]),
           ]),
         ),
     )
