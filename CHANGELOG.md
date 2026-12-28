@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.0.1 (20261229)
+
+- add upper bound to chart dimensions (4096)
+- add upper bound to no. moving averages (5)
+- use lru-cache for name-to-uuid mapping
+- properly handle errors from name-to-uuid mapping
+- fix formatHours
+- fix SQL
+  - fix rollback creating database with wrong name
+  - fix migration typo
+  - fix all improper from-to timespan predicates
+  - simplify downsampling of counts
+- use text instead of json from webhook errors
+
 ## v4.0.0 (20261224)
 
 Rewrite of Statustracker
