@@ -17,7 +17,7 @@
     "echarts": "6.1.0",
     "json5": "2.2.3",
     "kysely": "0.29.10",
-    "lru-cache": "11.6.6",
+    "lru-cache": "11.6.7",
     "node-cron": "4.6.2",
     "pg": "8.23.1",
     "skia-canvas": "4.0.2",
