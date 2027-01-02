@@ -315,8 +315,8 @@ importers:
   viewer:
     dependencies:
       '@fontsource/nunito':
-        specifier: 6.0.1
-        version: 6.0.1
+        specifier: 6.0.2
+        version: 6.0.2
       '@iconify-json/lucide':
         specifier: 1.2.169
         version: 1.2.169
@@ -824,8 +824,8 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@fontsource/nunito@6.0.1':
-    resolution: {integrity: sha512-5D4RC7q7+OjaExrKQX+QHCONxd/clJL95Cn24QywTG/QoR2AHO47dMFqRVSjPOt2O0qvCxM/kByemwqiKgyJpg==}
+  '@fontsource/nunito@6.0.2':
+    resolution: {integrity: sha512-MFhvsl+AgWl63KousEHUOQ0Dz+r+5fioOsal3kXdsNEf6ojWCpH8fEKhgpbSUST9+tyZ/CBZbm+zLi23vht+RA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -4768,7 +4768,7 @@ snapshots:
       '@floating-ui/utils': 0.2.13
       vue: 3.5.48(typescript@6.0.3)
 
-  '@fontsource/nunito@6.0.1': {}
+  '@fontsource/nunito@6.0.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
